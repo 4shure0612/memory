@@ -36,7 +36,7 @@
   .eq{font-family:var(--eq); font-size:inherit; line-height:2.05; letter-spacing:.2px;
       word-break:keep-all; overflow-wrap:break-word;}
   .eq i{font-style:italic; font-family:var(--eq); letter-spacing:0;}
-  .eq .op{font-style:normal; padding:0 .04em;}
+  .eq .op{font-style:normal; padding:0 .12em;}
   .eq .mtx, .mtext{font-family:inherit; font-style:normal;}
   .eq .mrm{font-style:normal; font-family:var(--eq);}
   .eq .ts{display:inline-block; width:.34em;}
@@ -532,7 +532,9 @@ const DATA = [{"id":1,"unit":"다항식","name":"지수법칙","formula":"a^m\\t
           return '<span class="brk">' + esc(d) + '</span>';
         }
         default:
-          return SYM[name] ? '<span class="op">' + esc(SYM[name]) + '</span>' : '';
+          if (!SYM[name]) return '';
+          if (s[i] === ' ') i++;                 // 기호 뒤 공백은 기호 여백으로 대신한다
+          return '<span class="op">' + esc(SYM[name]) + '</span>';
       }
     }
     function body(stop){
