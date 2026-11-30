@@ -45,9 +45,9 @@
   .eq .sp .sb{vertical-align:-.1em;}
   .eq .grp{display:inline;}
   .eq .pr{font-size:.7em; vertical-align:.5em;}
-  .eq .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .16em; line-height:1.25;}
-  .eq .frac > .fn{display:block; padding:0 .28em .06em; border-bottom:1.3px solid currentColor;}
-  .eq .frac > .fd{display:block; padding:.08em .28em 0;}
+  .eq .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .18em; line-height:1.3;}
+  .eq .frac > .fn{display:block; padding:0 .3em .1em; border-bottom:1.3px solid currentColor;}
+  .eq .frac > .fd{display:block; padding:.12em .3em 0;}
   .eq .sqrt{display:inline-flex; align-items:flex-start; margin:0 .08em; position:relative; top:.06em;}
   .eq .sqsign{font-size:1.02em; line-height:1.15; transform:scaleY(1.18); transform-origin:bottom left;
       display:inline-block; margin-right:-.04em;}
@@ -55,12 +55,11 @@
   .eq .sqidx{position:absolute; left:-.05em; top:-.62em; font-size:.56em; line-height:1;}
   .eq .ovl{border-top:1.3px solid currentColor; padding-top:.03em;}
   .eq .abs::before, .eq .abs::after{content:"|"; padding:0 .06em;}
-  .eq .mat{display:inline-flex; align-items:center; vertical-align:middle; margin:0 .18em;}
-  .eq .mbrk{display:block; align-self:stretch; width:6px; min-height:1.1em;
-      border-left:1.3px solid currentColor; border-radius:50% 0 0 50% / 50% 0 0 50%;}
-  .eq .mbrk.r{border-left:none; border-right:1.3px solid currentColor; border-radius:0 50% 50% 0 / 0 50% 50% 0;}
-  .eq .mgrid{display:inline-grid; gap:.18em .9em; padding:.18em .18em; align-items:center;}
-  .eq .mcell{text-align:center; line-height:1.4;}
+  .eq .mat{display:inline-flex; align-items:center; vertical-align:middle; margin:0 .2em;}
+  .eq .mbrk{display:block; align-self:stretch; width:8px; flex:0 0 8px;}
+  .eq .mbrk svg{display:block; width:100%; height:100%; overflow:visible;}
+  .eq .mgrid{display:inline-grid; gap:.2em 1em; padding:.24em .1em; align-items:center;}
+  .eq .mcell{text-align:center; line-height:1.45;}
   .eq.big{font-size:21px;}
 
   /* header */
@@ -438,6 +437,12 @@ const DATA = [{"id":1,"unit":"다항식","name":"지수법칙","formula":"a^m\\t
   function esc(s){
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
+  var MBL = '<span class="mbrk"><svg viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M8.3 1.3C3.2 9 3.2 31 8.3 38.7" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span>';
+  var MBR = '<span class="mbrk r"><svg viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M1.7 1.3C6.8 9 6.8 31 1.7 38.7" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span>';
   function tex(src){
     if (src === null || src === undefined) return '';
     var s = String(src), i = 0;
@@ -496,14 +501,14 @@ const DATA = [{"id":1,"unit":"다항식","name":"지수법칙","formula":"a^m\\t
           });
           var ncol = 0;
           rows.forEach(function(r){ if (r.length > ncol) ncol = r.length; });
-          var h = '<span class="mat"><span class="mbrk"></span><span class="mgrid" style="grid-template-columns:repeat(' +
+          var h = '<span class="mat">' + MBL + '<span class="mgrid" style="grid-template-columns:repeat(' +
                   ncol + ',auto)">';
           rows.forEach(function(r){
             for (var k2 = 0; k2 < ncol; k2++){
               h += '<span class="mcell">' + (r[k2] === undefined ? '' : r[k2]) + '</span>';
             }
           });
-          h += '</span><span class="mbrk r"></span></span>';
+          h += '</span>' + MBR + '</span>';
           return h;
         }
         case 'text': case 'mathrm': case 'textrm': {
