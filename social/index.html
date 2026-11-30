@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#40230f">
+<meta name="description" content="2022 개정 교육과정 통합사회 핵심 개념 78개를 플래시카드와 퀴즈로 외우는 학습 앱">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="통합사회">
+<title>통합사회 핵심 · 암기 카드</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<style>
+  :root{
+    --navy:#40230f; --navy2:#5a3218; --teal:#b4701f; --teal-soft:#fbefdd;
+    --bg:#fbf6ef; --card:#ffffff; --line:#ece0cf; --text:#3a2413; --muted:#657689;
+    --ok:#1d8a63; --ok-soft:#e4f4ec; --star:#c98a1f; --star-soft:#fcf2e0; --bad:#c0443c;
+    --eq:"Cambria Math","Latin Modern Math","Times New Roman","Noto Serif KR","Nanum Myeongjo",serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,system-ui,sans-serif;
+    font-size:16px; line-height:1.55; padding-bottom:calc(78px + env(safe-area-inset-bottom));
+    touch-action:manipulation;
+  }
+  button, input, select{font-family:inherit; font-size:inherit; color:inherit;}
+  button{cursor:pointer; border:none; background:none;}
+  .wrap{max-width:560px; margin:0 auto; padding:0 16px;}
+
+  /* ---------- 수식 ---------- */
+  .eq{font-family:var(--eq); font-size:inherit; line-height:2.05; letter-spacing:.2px;
+      word-break:keep-all; overflow-wrap:break-word;}
+  .eq i{font-style:italic; font-family:var(--eq); letter-spacing:0;}
+  .eq .op{font-style:normal; padding:0 .12em;}
+  .eq .mtx, .mtext{font-family:inherit; font-style:normal;}
+  .eq .mrm{font-style:normal; font-family:var(--eq);}
+  .eq .ts{display:inline-block; width:.34em;}
+  .eq .sp{font-size:.72em; vertical-align:.52em; margin-left:.03em;}
+  .eq .sb{font-size:.72em; vertical-align:-.24em; margin-left:.03em;}
+  .eq .nw{white-space:nowrap;}
+  .eq .sp .sb{vertical-align:-.1em;}
+  .eq .grp{display:inline;}
+  .eq .pr{font-size:.7em; vertical-align:.5em;}
+  .eq .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .18em; line-height:1.3; white-space:nowrap;}
+  .eq .frac > .fn{display:block; padding:0 .3em .1em; border-bottom:1.3px solid currentColor; overflow-wrap:normal; word-break:keep-all;}
+  .eq .frac > .fd{display:block; padding:.12em .3em 0; overflow-wrap:normal; word-break:keep-all;}
+  .eq .sqrt{display:inline-flex; align-items:stretch; margin:0 .1em 0 .04em; position:relative; top:.04em; white-space:nowrap;}
+  .eq .sqsign{display:block; width:10px; flex:0 0 10px; align-self:stretch; overflow:visible; margin-right:-.02em;}
+  .eq .sqbody{border-top:1.3px solid currentColor; padding:.06em .18em 0 .16em; line-height:1.35; overflow-wrap:normal; word-break:keep-all;}
+  .eq .sqidx{position:absolute; left:-.05em; top:-.62em; font-size:.56em; line-height:1;}
+  .eq .ovl{border-top:1.3px solid currentColor; padding-top:.03em;}
+  .eq .abs::before, .eq .abs::after{content:"|"; padding:0 .06em;}
+  .eq .mat{display:inline-flex; align-items:center; vertical-align:middle; margin:0 .2em; white-space:nowrap;}
+  .eq .mbrk{display:block; align-self:stretch; width:8px; flex:0 0 8px;}
+  .eq .mbrk svg{display:block; width:100%; height:100%; overflow:visible;}
+  .eq .mgrid{display:inline-grid; gap:.2em 1em; padding:.24em .1em; align-items:center;}
+  .eq .mcell{text-align:center; line-height:1.45;}
+  .eq.ptxt{font-family:inherit; line-height:inherit; font-style:normal;}
+  .eq.ptxt sup{font-size:.72em; vertical-align:.5em; line-height:0;}
+  .eq.ptxt sub{font-size:.72em; vertical-align:-.25em; line-height:0;}
+  .eq.ptxt b{font-weight:800;}
+  .note .eq.ptxt, .example .eq.ptxt{line-height:1.72;}
+  .wrow .wm .eq.ptxt{line-height:1.6;}
+  .eq.big{font-size:clamp(18px,5vw,22px);}
+
+  /* header */
+  .top{position:sticky; top:0; z-index:20; background:linear-gradient(160deg,#40230f,#a85a28); color:#fff;
+       padding:calc(12px + env(safe-area-inset-top)) 0 12px; box-shadow:0 4px 18px rgba(13,31,56,.2);}
+  .brandrow{display:flex; align-items:baseline; gap:8px;}
+  .brand{font-size:19px; font-weight:800; letter-spacing:-.3px;}
+  .brand b{color:#f6c884; font-weight:800;}
+  .brandsub{font-size:11.5px; color:#e2c9a8; letter-spacing:.2px;}
+  .progline{margin-top:9px; height:7px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden;}
+  .progline i{display:block; height:100%; width:0%; border-radius:99px;
+     background:linear-gradient(90deg,#f0b264,#f7d9a8); transition:width .35s ease;}
+  .progtxt{display:flex; justify-content:space-between; margin-top:5px; font-size:11.5px; color:#e8d3b7;}
+  .progtxt b{color:#fff; font-weight:700;}
+
+  .view{padding-top:14px;}
+  .hidden{display:none !important;}
+
+  /* card */
+  .cardbar{display:flex; align-items:center; gap:8px; margin-bottom:10px;}
+  .selectwrap{position:relative; flex:1;}
+  select{appearance:none; width:100%; height:44px; padding:0 34px 0 12px; border-radius:12px;
+    border:1px solid var(--line); background:#fff; font-size:14px; color:var(--text); font-weight:600;}
+  .selectwrap::after{content:""; position:absolute; right:13px; top:17px; width:8px; height:8px;
+    border-right:2px solid #8b9aab; border-bottom:2px solid #8b9aab; transform:rotate(45deg); pointer-events:none;}
+
+  .card{perspective:1400px; height:min(62vh,470px); min-height:360px; margin:4px 0 12px;}
+  .card-in{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.4,.1,.2,1);}
+  .card.flipped .card-in{transform:rotateY(180deg);}
+  .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background:var(--card); border-radius:24px; box-shadow:0 10px 30px rgba(13,31,56,.12);
+    padding:22px 20px; display:flex; flex-direction:column; overflow-y:auto; border:1px solid #f0e5d6;}
+  .face.back{transform:rotateY(180deg);}
+  .face.front{align-items:center; justify-content:center; text-align:center;}
+  .catwrap{position:absolute; top:16px; left:0; right:0; display:flex; justify-content:center;}
+  .chip{display:inline-block; font-size:11.5px; font-weight:700; color:#9a5c14; background:var(--teal-soft);
+    padding:4px 10px; border-radius:99px; letter-spacing:.2px; white-space:nowrap;}
+  .fname{font-size:clamp(24px,7vw,32px); font-weight:800; color:var(--navy); line-height:1.45;
+    word-break:keep-all; padding:0 4px; font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;}
+  .fname .eq{font-size:inherit; line-height:1.5;}
+  .backname .eq{font-size:inherit; line-height:1.4;}
+  .taphint{position:absolute; bottom:16px; left:0; right:0; text-align:center; font-size:12px; color:#93a2b1;}
+
+  .backtop{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;}
+  .backname{font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif; font-size:15.5px; font-weight:800; color:var(--navy); word-break:keep-all;}
+  .eqbox{background:#fdf9f2; border:1px solid #f1e5cf; border-radius:16px; padding:16px 14px;
+    margin-bottom:14px; text-align:center;}
+  .eqbox .eq{line-height:2.2; color:#40270f;}
+  .seclabel{font-size:11.5px; font-weight:800; color:#8494a5; letter-spacing:.6px; margin-bottom:4px;}
+  .note{font-size:14.5px; color:#31415a; line-height:1.68; margin-bottom:12px; word-break:keep-all;}
+  .note .eq, .example .eq{font-size:16px; line-height:2.1;}
+  .example{font-size:14px; color:#51637a; line-height:1.65; padding-left:12px; border-left:3px solid #ecd7b8;
+    word-break:keep-all;}
+
+  .markrow{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+  .mark{height:56px; border-radius:16px; border:1px solid var(--line); background:#fff; font-size:15px; font-weight:800;
+    color:#465468; display:flex; align-items:center; justify-content:center; gap:7px; transition:all .15s;}
+  .mark:active{transform:scale(.98);}
+  .mark .ico{font-size:17px;}
+  .mark.learn.on{background:var(--ok-soft); border-color:#9fd9c2; color:#176a4c;}
+  .mark.conf.on{background:var(--star-soft); border-color:#eccf99; color:#9d6a12;}
+  .navrow{display:flex; align-items:center; gap:10px;}
+  .navbtn{flex:1; height:54px; border-radius:16px; background:var(--navy); color:#fff; font-size:16px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 6px 16px rgba(13,31,56,.18);}
+  .navbtn:active{transform:translateY(1px);}
+  .navbtn.ghost{background:#fff; color:var(--navy); border:1px solid #eadbc8; box-shadow:none;}
+  .counter{min-width:80px; text-align:center; font-size:13px; font-weight:800; color:#4f5f74;}
+  .counter small{display:block; font-size:10.5px; font-weight:600; color:#93a2b1;}
+
+  /* quiz */
+  .panel{background:#fff; border:1px solid #f0e5d6; border-radius:20px; padding:18px 16px; box-shadow:0 6px 20px rgba(13,31,56,.06);}
+  .panel h2{margin:0 0 4px; font-size:17px; color:var(--navy);}
+  .panel p.sub{margin:0 0 16px; font-size:13px; color:var(--muted); line-height:1.6;}
+  .fieldset{margin-bottom:16px;}
+  .fieldset .lab{font-size:12px; font-weight:800; color:#8494a5; letter-spacing:.5px; margin-bottom:7px;}
+  .radios{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .radios.three{grid-template-columns:1fr 1fr 1fr;}
+  .radio{position:relative;}
+  .radio input{position:absolute; opacity:0; width:0; height:0;}
+  .radio span{display:flex; align-items:center; justify-content:center; min-height:48px; padding:6px 8px; border-radius:13px;
+    border:1.5px solid var(--line); background:#fff; font-size:13.5px; font-weight:700; color:#465468; text-align:center;}
+  .radio input:checked + span{border-color:var(--teal); background:var(--teal-soft); color:#8a5010;}
+  .radio input:disabled + span{opacity:.45;}
+  .go{width:100%; height:56px; border-radius:16px; background:linear-gradient(135deg,#b07425,#5a3013); color:#fff;
+    font-size:16.5px; font-weight:800; box-shadow:0 8px 18px rgba(13,44,74,.22);}
+  .go:active{transform:translateY(1px);}
+
+  .qhead{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .qstep{font-size:12.5px; font-weight:800; color:#6f8093;}
+  .qstep b{color:var(--teal);}
+  .qbar{height:6px; background:#ece1d2; border-radius:99px; overflow:hidden; margin-bottom:16px;}
+  .qbar i{display:block; height:100%; width:0; background:var(--teal); transition:width .3s;}
+  .qverb{font-size:12px; font-weight:800; color:#8494a5; letter-spacing:.5px; margin-bottom:8px;}
+  .qstem{border-radius:16px; background:#fdf9f2; border:1px solid #f1e5cf; padding:14px 12px; text-align:center; margin-bottom:6px;}
+  .qstem .eq{font-size:20px; line-height:2;}
+  .qstem .qname{font-family:var(--eq); font-size:20px; font-weight:800; color:var(--navy); line-height:1.5; word-break:keep-all;}
+  .opts{display:flex; flex-direction:column; gap:9px; margin-top:14px;}
+  .opt{width:100%; min-height:56px; text-align:left; padding:11px 13px; border-radius:14px; border:1.5px solid var(--line);
+    background:#fff; font-size:14.5px; font-weight:600; color:#22304a; line-height:1.45; display:flex; gap:9px; align-items:center;}
+  .opt .num{flex:0 0 22px; height:22px; border-radius:50%; background:#f8f0e4; color:#5f7391; font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;}
+  .opt .otext{flex:1; min-width:0;}
+  .opt .otext .eq{font-size:16px; line-height:1.9;}
+  .opt.correct{border-color:#79c9a2; background:var(--ok-soft); color:#176a4c;}
+  .opt.correct .num{background:#bfe8d4; color:#176a4c;}
+  .opt.wrong{border-color:#e2a09d; background:#fdeeec; color:#a03a34;}
+  .opt.wrong .num{background:#f5c9c5; color:#a03a34;}
+  .opt:disabled{opacity:1;}
+  .feedback{margin-top:14px; border-radius:16px; padding:14px; background:#fdf8f1; border:1px solid #f0e4d3;}
+  .feedback .res{font-size:15px; font-weight:800; margin-bottom:6px;}
+  .feedback .res.ok{color:#176a4c;}
+  .feedback .res.no{color:#a03a34;}
+  .feedback .fname2{font-family:var(--eq); font-size:14px; font-weight:800; color:var(--navy); margin-bottom:4px;}
+  .feedback .eq{font-size:16px; line-height:1.95;}
+  .feedback .fc{font-size:13.5px; color:#54677e; margin-top:8px; line-height:1.75;}
+  .feedback .auto{display:inline-block; margin-top:8px; font-size:11.5px; font-weight:800; color:#9d6a12;
+    background:var(--star-soft); border-radius:99px; padding:3px 10px;}
+  .nextbtn{width:100%; height:56px; margin-top:12px; border-radius:16px; background:var(--navy); color:#fff; font-weight:800; font-size:16px;}
+  .qabort{display:block; width:100%; margin-top:10px; padding:8px; font-size:12.5px; font-weight:700; color:#93a2b1;}
+
+  .score{text-align:center; padding:10px 0 4px;}
+  .score .big{font-size:52px; font-weight:800; color:var(--navy); line-height:1;}
+  .score .big span{font-size:20px; color:#8494a5; font-weight:700;}
+  .score .msg{font-size:15px; font-weight:700; color:#3f5065; margin-top:8px;}
+  .wrongs{margin-top:14px; display:flex; flex-direction:column; gap:8px; max-height:42vh; overflow:auto;}
+  .wrow{border:1px solid var(--line); border-radius:13px; padding:10px 12px; background:#fff;}
+  .wrow .wt{font-family:var(--eq); font-size:14px; font-weight:800; color:var(--navy); line-height:1.5;}
+  .wrow .wm{font-size:13px; color:#54677e; margin-top:4px; line-height:1.7;}
+  .wrow .wm .eq{font-size:13px; line-height:2.1;}
+  .wrow .wt .eq{font-size:14px; line-height:1.5;}
+  .btnrow{display:flex; gap:9px; margin-top:14px;}
+  .btnrow .go, .btnrow .alt{flex:1; height:52px; font-size:14.5px;}
+  .alt{border-radius:16px; background:#fff; border:1.5px solid #e6d5c0; color:var(--navy); font-weight:800;}
+
+  /* list */
+  .searchbar{position:relative; margin-bottom:10px;}
+  .searchbar input{width:100%; height:50px; border-radius:14px; border:1px solid var(--line); background:#fff;
+    padding:0 42px 0 14px; font-size:15px; outline:none;}
+  .searchbar input:focus{border-color:#d9a96c; box-shadow:0 0 0 3px rgba(18,118,126,.12);}
+  .searchbar .mag{position:absolute; right:14px; top:14px; color:#93a2b1; font-size:17px;}
+  .chips{display:flex; gap:7px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .fchip{flex:0 0 auto; height:36px; padding:0 13px; border-radius:99px; border:1px solid var(--line); background:#fff;
+    font-size:13px; font-weight:700; color:#46586d;}
+  .fchip.on{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .fchip.star.on{background:var(--star); border-color:var(--star); color:#fff;}
+  .fchip.chk.on{background:var(--ok); border-color:var(--ok); color:#fff;}
+  .listinfo{display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:#8494a5; margin:2px 2px 8px;}
+  .listinfo b{color:var(--navy); font-size:13px;}
+  .items{display:flex; flex-direction:column; gap:8px;}
+  .item{background:#fff; border:1px solid #f0e5d6; border-radius:15px; padding:12px 13px;}
+  .item .head{display:flex; align-items:center; gap:8px;}
+  .item .w{flex:1; min-width:0; font-family:var(--eq); font-size:15.5px; font-weight:800; color:var(--navy); line-height:1.5; word-break:keep-all;}
+  .item .acts{display:flex; gap:2px; flex:0 0 auto;}
+  .mini{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:15px; color:#b3bfca; background:#fdf8f0;}
+  .mini.chk.on{color:#176a4c; background:var(--ok-soft);}
+  .mini.star.on{color:#9d6a12; background:var(--star-soft);}
+  .item .preview{margin-top:4px; font-size:15px; color:#5a6e85;}
+  .item .preview .eq{display:block; font-size:15px; line-height:2.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .item .detail{display:none; margin-top:10px; border-top:1px dashed #ece0ce; padding-top:10px;}
+  .item.open .detail{display:block;}
+  .item .detail .eq{font-size:16px; line-height:2.05; color:#40270f; margin-bottom:8px;}
+  .item .detail .dn{font-size:13px; color:#41526a; line-height:1.7; word-break:keep-all;}
+  .item .detail .de{font-size:13px; color:#54677e; margin-top:6px; padding-left:10px; border-left:3px solid #ecd7b8;}
+  .item .unit{font-size:10.5px; font-weight:800; color:#9a5c14; background:var(--teal-soft); border-radius:99px;
+    padding:2px 8px; flex:0 0 auto;}
+  .empty{text-align:center; color:#93a2b1; font-size:14px; padding:36px 0;}
+
+  /* info */
+  .info h3{margin:0 0 6px; font-size:15px; color:var(--navy);}
+  .info p, .info li{font-size:13.5px; color:#46586d; line-height:1.7; margin:0 0 8px;}
+  .info ol{padding-left:18px; margin:0 0 12px;}
+  .info .box{background:#fff; border:1px solid #f0e5d6; border-radius:16px; padding:14px 15px; margin-bottom:10px;}
+  .info .tbl{width:100%; border-collapse:collapse; font-size:13px; margin:6px 0 2px;}
+  .info .tbl td{padding:5px 2px; border-bottom:1px solid #f8f0e4; color:#41526a;}
+  .info .tbl td:last-child{text-align:right; font-weight:800; color:var(--navy);}
+  .reset{width:100%; height:52px; border-radius:14px; border:1.5px solid #eccfcd; background:#fff; color:#a03a34;
+    font-weight:800; font-size:14.5px;}
+  .tiny{font-size:11.5px; color:#93a2b1; text-align:center; margin:14px 0 6px; line-height:1.7;}
+
+  /* tabs */
+  .tabs{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
+    border-top:1px solid #ecdfcd; display:flex; padding:6px 6px calc(6px + env(safe-area-inset-bottom)); max-width:560px; margin:0 auto;}
+  .tab{flex:1; height:56px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    font-size:11px; font-weight:700; color:#8494a5;}
+  .tab .ic{display:block; width:23px; height:23px;}
+  .tab.on{color:var(--navy); background:#f8ecdd;}
+  .tab.on .ic{stroke:var(--teal);}
+
+  #toast{position:fixed; left:50%; bottom:calc(90px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(12px);
+    background:rgba(13,31,56,.94); color:#fff; font-size:13.5px; font-weight:700; padding:11px 16px; border-radius:99px;
+    opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:50; max-width:86vw; text-align:center;}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-height:660px){ .card{height:56vh; min-height:300px;} }
+  @media (prefers-reduced-motion:reduce){ .card-in{transition:none;} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="brand">통합사회 <b>핵심</b></div>
+      <div class="brandsub" id="brandSub">2022 개정 · 78개</div>
+    </div>
+    <div class="progline"><i id="progBar"></i></div>
+    <div class="progtxt"><span id="progTxt">외웠어요 <b>0</b> / 65</span><span id="confTxt">★ 헷갈려요 <b>0</b></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 카드 -->
+  <section id="view-card" class="view">
+    <div class="cardbar">
+      <div class="selectwrap">
+        <select id="cardFilter" aria-label="단원 선택"></select>
+      </div>
+    </div>
+
+    <div class="card" id="card">
+      <div class="card-in">
+        <div class="face front">
+          <div class="catwrap"><span class="chip" id="cardUnit">다항식</span></div>
+          <div class="fname" id="cardName"></div>
+          <div class="taphint">카드를 탭하면 핵심 내용이 나와요</div>
+        </div>
+        <div class="face back">
+          <div class="backtop">
+            <span class="chip" id="backUnit">다항식</span>
+            <span class="backname" id="backName"></span>
+          </div>
+          <div class="seclabel">핵심 내용</div>
+          <div class="eqbox"><div class="eq big" id="cardFormula"></div></div>
+          <div class="seclabel">시험 포인트 · 헷갈리기 쉬운 것</div>
+          <div class="note" id="cardNote"></div>
+          <div class="seclabel">예시 · 사례</div>
+          <div class="example" id="cardExample"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="markrow">
+      <button class="mark conf" id="btnConfused"><span class="ico">★</span> 헷갈려요</button>
+      <button class="mark learn" id="btnLearned"><span class="ico">✓</span> 외웠어요</button>
+    </div>
+    <div class="navrow">
+      <button class="navbtn ghost" id="btnPrev">← 이전</button>
+      <div class="counter" id="cardPos">1 / 65<small>탭해서 뒤집기</small></div>
+      <button class="navbtn" id="btnNext">다음 →</button>
+    </div>
+  </section>
+
+  <!-- 퀴즈 -->
+  <section id="view-quiz" class="view hidden">
+    <div id="quizStart" class="panel">
+      <h2>10문제 퀴즈</h2>
+      <p class="sub">4지선다로 개념을 확인해요. 틀린 문제는 자동으로 ★에 담깁니다.</p>
+      <div class="fieldset">
+        <div class="lab">문제 범위</div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="scope" value="all" checked><span id="scopeAllLabel">전체 65개</span></label>
+          <label class="radio"><input type="radio" name="scope" value="confused" id="scopeConf"><span>★ 헷갈려요 <b id="confCount">0</b></span></label>
+        </div>
+      </div>
+      <div class="fieldset">
+        <div class="lab">문제 방향</div>
+        <div class="radios three">
+          <label class="radio"><input type="radio" name="dir" value="n2f" checked><span>개념→내용</span></label>
+          <label class="radio"><input type="radio" name="dir" value="f2n"><span>내용→개념</span></label>
+          <label class="radio"><input type="radio" name="dir" value="mix"><span>섞어서</span></label>
+        </div>
+      </div>
+      <button class="go" id="btnStartQuiz">퀴즈 시작</button>
+    </div>
+
+    <div id="quizPlay" class="panel hidden">
+      <div class="qhead"><div class="qstep">문제 <b id="qNum">1</b> / <span id="qTotal">10</span></div><div class="qstep" id="qScore">정답 0</div></div>
+      <div class="qbar"><i id="qBarFill"></i></div>
+      <div class="qverb" id="qVerb">이 이름의 공식은?</div>
+      <div class="qstem" id="qStem"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="feedback hidden" id="qFeedback"></div>
+      <button class="nextbtn hidden" id="btnNextQ">다음 문제 →</button>
+      <button class="qabort" id="btnAbortQuiz">퀴즈 그만두고 처음으로</button>
+    </div>
+
+    <div id="quizResult" class="panel hidden">
+      <div class="score">
+        <div class="big" id="rScore">0<span> / 10</span></div>
+        <div class="msg" id="rMsg"></div>
+      </div>
+      <div class="wrongs" id="rWrongs"></div>
+      <div class="btnrow">
+        <button class="alt" id="btnRetryWrong">틀린 것만 다시</button>
+        <button class="go" id="btnNewQuiz">새 퀴즈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 목록 -->
+  <section id="view-list" class="view hidden">
+    <div class="searchbar">
+      <input id="search" type="search" inputmode="search" enterkeyhint="search" placeholder="개념명·내용으로 검색" autocomplete="off">
+      <span class="mag">⌕</span>
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div class="listinfo"><span>총 <b id="listCount">65</b>개</span><span id="listRate">진도 0%</span></div>
+    <div class="items" id="items"></div>
+  </section>
+
+  <!-- 정보 -->
+  <section id="view-info" class="view hidden info">
+    <div class="box">
+      <h3>홈 화면에 추가하기</h3>
+      <ol>
+        <li>삼성 인터넷 오른쪽 아래 <b>≡</b> 메뉴를 누릅니다.</li>
+        <li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 선택합니다.</li>
+        <li>홈 화면의 <b>통합사회</b> 아이콘으로 바로 열 수 있어요.</li>
+      </ol>
+      <p style="margin:0;color:#8494a5;font-size:12px">크롬은 오른쪽 위 ⋮ → '홈 화면에 추가'를 누르면 됩니다.</p>
+    </div>
+    <div class="box">
+      <h3>학습 기록</h3>
+      <p>✓ 외웠어요와 ★ 헷갈려요 표시는 이 기기의 브라우저에 자동 저장됩니다. 앱을 닫아도 그대로 남아요.</p>
+      <p>보던 카드 위치·단원·탭과 풀던 퀴즈도 함께 저장돼서, 다시 열면 그 자리부터 이어집니다.</p>
+      <p style="margin-bottom:12px">외웠어요 <b id="infoLearned">0</b>개 · 헷갈려요 <b id="infoConfused">0</b>개</p>
+      <button class="reset" id="btnReset">학습 기록 초기화</button>
+    </div>
+    <div class="box">
+      <h3>수록 내용</h3>
+      <table class="tbl" id="infoTbl"></table>
+      <p style="margin:8px 0 0">2022 개정 교육과정 <b>통합사회1·2</b>의 다섯 영역에서 시험에 자주 나오는 핵심 개념을 담았습니다. 통합적 관점, 문화 변동과 문화 이해 태도, 인권의 발달과 기본권 제한 원칙, 합리적 선택과 시장 실패, 정의의 기준과 사회보장제도, 세계화와 평화, 저출산·고령화와 지속가능한 발전까지 포함합니다.</p>
+      <p style="margin:0;color:#8494a5;font-size:12px">비교 개념은 카드 뒷면의 '시험 포인트'에서 구분해 두었습니다.</p>
+    </div>
+    <p class="tiny">통합사회 · 학습용 웹앱 v1.0<br>만든 날 2026년 12월 1일</p>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-view="card">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="16" rx="2.5"/><path d="M7 9.5h6M7 13h4"/><path d="M20 7v12a2 2 0 0 1-2 2"/></svg>
+    <span>카드</span>
+  </button>
+  <button class="tab" data-view="quiz">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.4 2.4 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6"/><circle cx="12" cy="16.8" r="1"/></svg>
+    <span>퀴즈</span>
+  </button>
+  <button class="tab" data-view="list">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>
+    <span>목록</span>
+  </button>
+  <button class="tab" data-view="info">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1"/></svg>
+    <span>정보</span>
+  </button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = [{"unit":"통합적 관점과 행복","name":"시간적 관점","formula":"과거·현재·미래의 흐름 속에서 사회 현상을 본다","note":"지금의 모습만 보지 않고 변화 과정과 앞으로의 영향을 함께 살핀다. 세대 간 차이를 이해하는 데 쓰인다.","example":"저출산 문제를 과거 인구 정책과 연결해 본다","id":1},{"unit":"통합적 관점과 행복","name":"공간적 관점","formula":"장소·지역·규모·분포의 차이에서 현상을 본다","note":"위치, 자연환경, 지역 간 차이를 지도와 통계로 파악한다. 같은 문제도 지역마다 다르게 나타난다.","example":"공장 입지가 주변 지역 주민의 생활에 미치는 영향","id":2},{"unit":"통합적 관점과 행복","name":"사회적 관점","formula":"사회 구조·제도·집단의 관계에서 현상을 본다","note":"개인의 문제로 보이던 것도 사회 구조의 영향으로 볼 수 있다. 제도와 집단의 관계를 살핀다.","example":"청년 실업을 노동 시장 구조와 교육 제도로 설명","id":3},{"unit":"통합적 관점과 행복","name":"윤리적 관점","formula":"옳고 그름, 정의, 인간다운 삶의 기준에서 본다","note":"무엇이 바람직한가를 묻는 관점이다. 사실을 확인하는 다른 관점과 달리 가치 판단이 들어간다.","example":"소수자 차별이 옳은지 그른지를 따진다","id":4},{"unit":"통합적 관점과 행복","name":"통합적 관점","formula":"네 관점을 함께 써서 현상을 입체적으로 이해한다","note":"한 관점만 쓰면 원인이나 해결책을 놓치기 쉽다. 관점마다 내놓는 답이 다를 수 있다.","example":"재개발 문제를 시간·공간·사회·윤리 관점으로 함께 분석","id":5},{"unit":"통합적 관점과 행복","name":"행복의 의미","formula":"행복은 개인이 느끼는 만족과 좋은 삶의 상태다","note":"주관적 만족(느낌)과 객관적 조건(소득·건강·관계)을 함께 본다. 둘이 항상 일치하지는 않는다.","example":"소득이 높아도 행복감이 낮은 사람이 있다","id":6},{"unit":"통합적 관점과 행복","name":"행복의 조건","formula":"물질적 조건과 비물질적 조건이 함께 필요하다","note":"소득·주거는 기초 조건이고, 관계·건강·자아실현는 지속적인 행복에 더 중요하다.","example":"소득이 일정 수준을 넘으면 행복은 크게 늘지 않는다(이스털린 역설)","id":7},{"unit":"통합적 관점과 행복","name":"행복 지수와 삶의 질","formula":"국가 간 삶의 질을 비교하는 지표가 있다","note":"GDP만으로는 삶의 질을 다 설명하지 못해 행복 지수·삶의 만족도 지표가 개발되었다.","example":"세계 행복 보고서, OECD 삶의 질 지수","id":8},{"unit":"통합적 관점과 행복","name":"행복과 욕구","formula":"욕구가 충족되면 만족하지만 욕구는 다시 생긴다","note":"물질적 욕구와 사회적·정신적 욕구를 구분한다. 과시적 소비는 행복과 거리가 멀다.","example":"소비로 스트레스를 푸는 생활이 반복된다","id":9},{"unit":"통합적 관점과 행복","name":"사회 문제의 의미","formula":"많은 사람이 불편을 겪고 해결이 필요한 상태다","note":"개인 문제와 사회 문제의 경계는 시대와 사회에 따라 달라진다. 영향 범위가 넓을수록 사회 문제다.","example":"미세먼지, 주거비 상승, 청소년 스마트폰 과의존","id":10},{"unit":"통합적 관점과 행복","name":"사회 문제 탐구 절차","formula":"문제 인식 → 원인 분석 → 대안 모색 → 평가","note":"관점에 따라 원인과 대안이 달라진다. 자료의 출처와 신뢰성을 먼저 확인한다.","example":"학교 급식 문제를 인식하고 원인과 대안을 조사","id":11},{"unit":"통합적 관점과 행복","name":"통계와 자료 해석","formula":"통계는 사회 현상을 수치로 보여 준다","note":"평균만 보면 분포를 놓친다. 출처·조사 시점·표본을 확인해야 신뢰할 수 있다.","example":"평균 소득과 중위 소득의 차이","id":12},{"unit":"통합적 관점과 행복","name":"개인과 사회의 관계","formula":"개인은 사회 속에서 성장하고 사회는 개인에 의해 변한다","note":"사회화를 통해 가치와 규범을 배운다. 반대로 사회 구조가 개인의 선택을 제약하기도 한다.","example":"가족·학교·친구 집단에서의 사회화","id":13},{"unit":"통합적 관점과 행복","name":"삶의 질과 공공의 역할","formula":"공공 서비스와 제도가 삶의 질을 뒷받침한다","note":"개인의 노력만으로 해결하기 어려운 문제는 공공이 담당한다. 세금이 그 재원이 된다.","example":"공원, 대중교통, 공공 의료, 교육","id":14},{"unit":"자연환경과 인간·문화","name":"기후와 인간 생활","formula":"기후에 따라 의식주와 생활 양식이 달라진다","note":"열대는 고상 가옥, 건조는 두꺼운 흙벽, 온대는 다양한 농업, 냉대는 침엽수림, 한대는 순록 유목이 대표적이다.","example":"열대 우림 지역의 고상 가옥","id":15},{"unit":"자연환경과 인간·문화","name":"열대 기후 지역의 생활","formula":"연중 덥고 비가 많아 통풍이 중요하다","note":"고상 가옥은 습기와 해충을 피하려는 지혜다. 우기와 건기가 뚜렷한 지역도 있다.","example":"동남아시아의 수상 가옥","id":16},{"unit":"자연환경과 인간·문화","name":"건조 기후 지역의 생활","formula":"낮과 밤의 기온 차가 크고 강수량이 매우 적다","note":"흙과 돌로 지은 집, 작은 창, 온몸을 감싸는 옷이 특징이다. 오아시스 주변에 사람이 모인다.","example":"사하라 사막의 흙벽 가옥과 유목 생활","id":17},{"unit":"자연환경과 인간·문화","name":"온대 기후 지역의 생활","formula":"사계절이 뚜렷해 농업과 도시가 발달했다","note":"몬순 지역은 벼농사, 지중해 지역은 밀·포도·올리브 농업이 발달했다. 인구가 밀집한다.","example":"한국의 벼농사, 이탈리아의 포도 재배","id":18},{"unit":"자연환경과 인간·문화","name":"냉대·한대 기후 지역의 생활","formula":"냉대는 침엽수림과 곡물, 한대는 순록 유목","note":"냉대는 짧은 여름에 곡물을 재배하고 냉해에 대비한다. 한대는 영구 동토로 농사가 어렵다.","example":"시베리아의 타이가, 툰드라의 순록 유목","id":19},{"unit":"자연환경과 인간·문화","name":"지형과 인간 생활","formula":"산지·평야·해안·화산 지대의 생활 방식이 다르다","note":"평야는 농업과 교통의 중심, 산지는 목축과 관광, 해안은 어업과 항구가 발달한다.","example":"네덜란드의 간척지, 이탈리아 베수비오 화산 주변","id":20},{"unit":"자연환경과 인간·문화","name":"환경 결정론과 가능론","formula":"환경이 인간을 결정한다 vs 인간이 환경에 적응하고 바꾼다","note":"가능론은 환경의 제약 안에서 인간이 선택한다고 본다. 현대 지리는 가능론에 가깝다.","example":"추운 지역의 온돌, 더운 지역의 두꺼운 벽","id":21},{"unit":"자연환경과 인간·문화","name":"인간 중심주의 자연관","formula":"자연은 인간을 위해 존재한다고 본다","note":"개발과 이용을 우선한다. 생태 위기의 원인으로 비판받는다.","example":"자연을 개발할 자원으로만 보는 관점","id":22},{"unit":"자연환경과 인간·문화","name":"생태 중심주의 자연관","formula":"자연도 그 자체로 가치가 있다고 본다","note":"인간도 생태계의 일부로 보고 개발에 신중해야 한다고 본다. 책임 있는 실천을 강조한다.","example":"동물 권리, 생태계 복원, 개발 제한","id":23},{"unit":"자연환경과 인간·문화","name":"문화의 의미와 요소","formula":"문화는 사회 구성원이 공유하는 생활 양식 전체다","note":"물질 문화(도구·건물)와 비물질 문화(가치·규범·지식)로 나눈다. 좁은 의미의 문화는 예술·학문이다.","example":"한복과 한옥(물질), 언어와 예절(비물질)","id":24},{"unit":"자연환경과 인간·문화","name":"문화 변동의 요인","formula":"발명·발견과 전파로 문화가 변한다","note":"내적 요인은 발명과 발견, 외적 요인은 전파다. 전파는 직접·간접·자극 전파로 나뉜다.","example":"한글 창제(발명), 커피 전래(전파)","id":25},{"unit":"자연환경과 인간·문화","name":"직접 전파와 간접 전파","formula":"직접은 문화 요소가 그대로, 간접은 다른 문화를 거쳐 전해진다","note":"간접 전파는 중간 문화를 거치며 변형된다. 자극 전파는 요소가 아니라 아이디어만 받아 새로 만드는 것이다.","example":"기독교가 서아시아에서 유럽을 거쳐 동아시아로 전해짐","id":26},{"unit":"자연환경과 인간·문화","name":"자극 전파","formula":"다른 문화를 보고 새로운 문화 요소를 만든다","note":"모방이 아니라 창조적 재해석이다. 직접 전파와 헷갈리기 쉬우니 결과가 새로운지 확인한다.","example":"서양 화법을 보고 조선 후기에 새로 그린 그림","id":27},{"unit":"자연환경과 인간·문화","name":"문화 이해의 태도","formula":"문화 상대주의, 자문화 중심주의, 문화 사대주의","note":"문화 상대주의는 각 문화를 그 맥락에서 이해한다. 자문화 중심주의는 자기 문화를 기준으로 평가하고, 사대주의는 다른 문화를 무조건 우월하게 본다.","example":"인류 보편 윤리와 충돌하는 관행은 비판이 필요하다","id":28},{"unit":"자연환경과 인간·문화","name":"다문화 사회","formula":"여러 문화가 공존하는 사회로 빠르게 바뀐다","note":"이주 배경 인구가 늘며 갈등과 통합의 과제가 생긴다. 차이를 인정하면서 공통 규범을 만든다.","example":"다문화 가정 학생 증가, 이주 노동자 정착","id":29},{"unit":"자연환경과 인간·문화","name":"문화의 속성","formula":"문화는 공유·학습·축적·변동되는 속성이 있다","note":"본능이 아니라 학습되는 것이다. 세대를 거치며 축적되고 끊임없이 변한다.","example":"언어를 배우는 과정, 세대별 언어 차이","id":30},{"unit":"생활공간과 인권·헌법","name":"산업화와 도시화","formula":"산업화로 도시 인구가 빠르게 늘었다","note":"일자리와 편의 시설을 찾아 인구가 이동해 도시화율이 높아졌다. 우리나라는 압축적으로 진행되었다.","example":"1960~80년대 서울 인구의 급격한 증가","id":31},{"unit":"생활공간과 인권·헌법","name":"도시 문제","formula":"주택·교통·환경·빈부 격차 문제가 생긴다","note":"인구 과밀과 기반 시설 부족이 원인이다. 재개발, 교통 정책, 환경 정비로 대응한다.","example":"전세난, 출퇴근 혼잡, 도시 열섬","id":32},{"unit":"생활공간과 인권·헌법","name":"교통 발달과 생활공간","formula":"교통이 발달하며 통근·통학 범위가 넓어졌다","note":"시간 거리가 줄어 교외화와 광역 생활권이 생겼다. 반대로 교통 소외 계층 문제도 나타난다.","example":"수도권 광역철도로 넓어진 통근권","id":33},{"unit":"생활공간과 인권·헌법","name":"통신 발달과 생활","formula":"통신 발달로 공간의 제약이 줄었다","note":"재택근무·원격 수업·온라인 쇼핑이 일상이 되었다. 정보 격차와 개인정보 문제가 함께 생겼다.","example":"스마트폰과 초고속 인터넷의 보급","id":34},{"unit":"생활공간과 인권·헌법","name":"지역 간 불균형","formula":"수도권 집중과 지방 소멸이 문제다","note":"일자리·교육·의료의 격차가 원인이다. 균형 발전 정책과 지역 특화가 필요하다.","example":"지방 소멸 위기, 수도권 인구 집중","id":35},{"unit":"생활공간과 인권·헌법","name":"인권의 의미","formula":"인권은 사람이면 누구나 가지는 기본적 권리다","note":"자연권 사상에서 발전해 헌법으로 보장되었다. 국가는 보장할 의무와 침해하지 않을 의무를 진다.","example":"세계인권선언, 대한민국 헌법의 기본권 조항","id":36},{"unit":"생활공간과 인권·헌법","name":"자유권","formula":"국가의 간섭을 받지 않을 권리","note":"신체·표현·양심·사생활·재산의 자유가 포함된다. 국가의 적극적 급부가 필요 없는 소극적 권리다.","example":"언론·집회·결사의 자유, 주거의 자유","id":37},{"unit":"생활공간과 인권·헌법","name":"참정권","formula":"정치에 참여할 권리","note":"선거권·피선거권·국민투표권 등이다. 대한민국은 만 18세 이상 국민에게 선거권을 준다.","example":"대통령 선거와 국회의원 선거의 투표","id":38},{"unit":"생활공간과 인권·헌법","name":"사회권","formula":"인간다운 생활을 요구할 권리","note":"교육·근로·보건·사회보장을 받을 권리다. 국가의 적극적 급부가 필요하다.","example":"무상 교육, 국민연금, 건강보험","id":39},{"unit":"생활공간과 인권·헌법","name":"연대권(집단적 권리)","formula":"집단이 누리는 권리","note":"개발권·평화권·환경권·소수자 권리 등이다. 인권의 범위가 집단과 미래 세대로 확대된 결과다.","example":"깨끗한 환경에서 살 권리, 평화에 대한 권리","id":40},{"unit":"생활공간과 인권·헌법","name":"헌법과 기본권 보장","formula":"헌법은 국민의 기본권을 최고로 보장한다","note":"기본권은 국가 권력을 제한해 국민을 보호한다. 침해를 받으면 헌법 재판으로 구제받는다.","example":"위헌 법률 심판, 헌법 소원","id":41},{"unit":"생활공간과 인권·헌법","name":"기본권 제한의 원칙","formula":"법률로만, 필요한 만큼만 제한한다","note":"법률주의, 비례 원칙, 본질 내용 침해 금지, 과잉 금지가 적용된다. 국가 안전·공공복리 등이 목적이 될 수 있다.","example":"집회 금지 통고가 과잉 금지 원칙에 어긋난다는 헌법 재판소 결정","id":42},{"unit":"생활공간과 인권·헌법","name":"기본권의 충돌","formula":"두 기본권이 맞부딪히면 조화롭게 해결한다","note":"어느 하나를 무조건 우선하지 않고 구체적 상황에서 형량한다. 최소 침해가 되도록 조정한다.","example":"표현의 자유와 개인의 명예·사생활 보호의 충돌","id":43},{"unit":"생활공간과 인권·헌법","name":"시민 불복종","formula":"부당한 법이라도 대체로 지키되 예외적으로 불복종한다","note":"정당화 조건은 명백한 부정의, 최후 수단, 비폭력, 공개적 행동, 사회적 동의다. 단순한 법 위반과 다르다.","example":"차별 법에 맞선 비폭력 시위","id":44},{"unit":"생활공간과 인권·헌법","name":"인권 보장을 위한 노력","formula":"헌법·법률·제도와 시민 사회가 함께 인권을 지킨다","note":"국가인권위원회, 헌법재판소, 국제 인권 규약이 역할을 한다. 인권의 내용은 시대에 따라 확대된다.","example":"장애인차별금지법, 국가인권위원회의 진정 처리","id":45},{"unit":"생활공간과 인권·헌법","name":"사회권과 복지","formula":"사회권 보장은 복지 제도로 구체화된다","note":"최저 생활 보장과 교육·의료 접근성을 높이는 것이 목표다. 재정 부담과 형평의 문제가 따른다.","example":"국민기초생활보장제도","id":46},{"unit":"시장경제와 금융·사회정의","name":"자본주의의 변천","formula":"상업 → 산업 → 수정 → 신자유주의 자본주의","note":"상업은 무역·상인 중심, 산업은 공장·자본 중심, 수정은 케인스와 복지, 신자유주의는 규제 완화와 시장 확대다.","example":"1929년 대공황 뒤 수정 자본주의가 등장했다","id":47},{"unit":"시장경제와 금융·사회정의","name":"시장 가격의 결정","formula":"수요와 공급이 만나는 곳에서 가격이 정해진다","note":"수요량은 가격과 반대로, 공급량은 가격과 같은 방향으로 움직인다. 만나는 점이 균형 가격이다.","example":"여름에 수박 값이 내려가는 것","id":48},{"unit":"시장경제와 금융·사회정의","name":"합리적 선택","formula":"한정된 자원으로 가장 큰 만족을 얻는 선택","note":"편익과 비용을 비교해 결정한다. 모든 선택에는 포기가 따른다.","example":"용돈으로 책을 살지 게임을 살지 고민한다","id":49},{"unit":"시장경제와 금융·사회정의","name":"기회비용","formula":"하나를 선택해 포기한 대안 중 가장 큰 가치","note":"포기한 것 중 가장 큰 하나만 계산한다. 이미 지출한 매몰비용과 구분해야 한다.","example":"대학에 가면 취업해 벌 수 있는 소득이 기회비용","id":50},{"unit":"시장경제와 금융·사회정의","name":"매몰비용","formula":"이미 지출해 되돌릴 수 없는 비용","note":"앞으로의 선택에서 빼야 한다. 매몰비용 때문에 계속 투자하는 것을 매몰비용 오류라 한다.","example":"재미없는 영화라도 표를 샀다고 끝까지 본다","id":51},{"unit":"시장경제와 금융·사회정의","name":"시장 실패","formula":"시장이 자원을 효율적으로 배분하지 못하는 경우","note":"독과점, 외부 효과, 공공재, 정보 비대칭의 네 가지가 대표적이다.","example":"공장 매연으로 주민이 피해를 보는 경우","id":52},{"unit":"시장경제와 금융·사회정의","name":"독과점","formula":"소수 기업이 시장을 지배해 가격을 높인다","note":"시장 지배력으로 소비자에게 피해를 준다. 공정거래법으로 담합과 시장 지배를 규제한다.","example":"담합으로 가격을 올린 업체에 과징금 부과","id":53},{"unit":"시장경제와 금융·사회정의","name":"외부 효과","formula":"거래 당사자가 아닌 제3자에게 이익이나 손해가 생긴다","note":"부정적 외부 효과는 사회적 비용을 낳아 세금으로 줄이고, 긍정적 외부 효과는 보조금으로 늘린다.","example":"공장 매연(부정적), 예방 접종(긍정적)","id":54},{"unit":"시장경제와 금융·사회정의","name":"공공재","formula":"비경합성과 비배제성을 가진 재화","note":"무임승차 문제로 시장이 충분히 공급하지 못해 정부가 공급한다. 국방·가로등·치안이 대표적이다.","example":"국방, 가로등, 소방 서비스","id":55},{"unit":"시장경제와 금융·사회정의","name":"정보 비대칭","formula":"한쪽이 더 많은 정보를 가져 거래가 왜곡된다","note":"중고차 시장에서 품질이 나쁜 차만 남는 문제가 대표적이다. 정보 공개·인증 제도로 완화한다.","example":"중고차 판매자가 사고 이력을 숨기는 것","id":56},{"unit":"시장경제와 금융·사회정의","name":"비교 우위와 무역","formula":"기회비용이 더 작은 상품에 특화하면 이익이 생긴다","note":"절대 우위가 아니라 비교 우위로 설명한다. 특화와 교환으로 두 나라 모두 이익을 얻는다.","example":"한국의 반도체, 베트남의 커피 생산 특화","id":57},{"unit":"시장경제와 금융·사회정의","name":"자유무역과 보호무역","formula":"무역 장벽을 낮추는 것과 높이는 것","note":"자유무역은 소비자 후생을 높이고, 보호무역은 국내 산업을 보호한다. 국가 간 갈등의 원인이 되기도 한다.","example":"자유무역협정(FTA)과 관세 인상","id":58},{"unit":"시장경제와 금융·사회정의","name":"자산 관리의 3원칙","formula":"안전성·수익성·유동성은 함께 커지지 않는다","note":"세 요소는 서로 상충한다. 위험을 줄이려면 여러 자산에 나누어 투자한다.","example":"예금은 안전하지만 수익성이 낮고, 주식은 수익성이 높지만 위험이 크다","id":59},{"unit":"시장경제와 금융·사회정의","name":"생애 주기와 재무 설계","formula":"생애 주기에 따라 소득과 지출이 달라진다","note":"청소년기·성인기·노년기의 자산 구성이 달라야 한다. 예상치 못한 지출에 대비한 비상 자금이 필요하다.","example":"은퇴를 앞두고 안전 자산 비중을 높인다","id":60},{"unit":"시장경제와 금융·사회정의","name":"정의의 기준","formula":"아리스토텔레스·롤스·노직은 정의를 다르게 본다","note":"아리스토텔레스는 비례적·교정적 정의, 롤스는 차등의 원칙과 최소 수혜자 배려, 노직은 절차적 정의와 취득·이전의 정당성을 강조한다.","example":"소득 재분배를 두고 세 사상가의 답이 갈린다","id":61},{"unit":"시장경제와 금융·사회정의","name":"사회보장제도","formula":"사회보험·공공부조·사회서비스로 구성된다","note":"사회보험은 보험료를 낸 사람에게 급여를 주고, 공공부조는 조세로 최저 생활을 보장하며, 사회서비스는 돌봄·복지 서비스를 제공한다.","example":"국민연금·건강보험(사회보험), 기초생활보장(공공부조)","id":62},{"unit":"시장경제와 금융·사회정의","name":"조세와 재정","formula":"세금은 공공 서비스의 재원이다","note":"소득세는 누진적 성격이 강하고 부가가치세는 비례적 성격이 강하다. 재정 지출의 우선순위는 정치적 선택이다.","example":"소득 구간이 높을수록 세율이 높은 소득세","id":63},{"unit":"세계화와 평화·미래","name":"세계화","formula":"사람·자본·정보가 국경을 넘어 자유롭게 오간다","note":"교통과 통신의 발달, 무역 자유화가 배경이다. 경제·문화·정치 영역에서 함께 진행된다.","example":"글로벌 공급망, 해외여행과 국제 학술 교류","id":64},{"unit":"세계화와 평화·미래","name":"세계화의 영향","formula":"효율과 선택이 늘고 불평등과 획일화가 우려된다","note":"값싼 상품과 일자리 확대의 이점이 있지만, 선진국과 다국적 기업에 유리하다는 비판도 있다.","example":"값싼 수입품 증가와 국내 일자리 감소","id":65},{"unit":"세계화와 평화·미래","name":"지역화(블록화)","formula":"인접 국가끼리 경제 통합을 강화한다","note":"EU·USMCA·ASEAN 등이 있다. 세계화에 대한 대응이면서 동시에 세계화의 한 형태다.","example":"유럽연합(EU)의 단일 시장","id":66},{"unit":"세계화와 평화·미래","name":"다국적 기업","formula":"여러 나라에 생산·판매 거점을 둔다","note":"값싼 노동력과 자원을 찾아 이동한다. 세금 회피·환경 오염·노동 문제가 쟁점이 된다.","example":"설계·생산·조립을 여러 나라에 나눈 스마트폰","id":67},{"unit":"세계화와 평화·미래","name":"국제 분업","formula":"생산 단계를 나누어 여러 나라가 맡는다","note":"글로벌 가치 사슬을 이룬다. 한 단계가 막히면 전체 생산이 흔들린다.","example":"반도체의 설계·제조·조립·검사 분업","id":68},{"unit":"세계화와 평화·미래","name":"국제 갈등의 원인","formula":"영토·자원·민족·종교·이념의 차이","note":"이해관계와 정체성이 얽힌 문제다. 대화와 중재, 국제기구의 역할이 필요하다.","example":"영토 분쟁, 자원 경쟁, 종교 갈등","id":69},{"unit":"세계화와 평화·미래","name":"소극적 평화와 적극적 평화","formula":"소극적 평화는 폭력이 없는 상태, 적극적 평화는 구조적 폭력도 없는 상태","note":"전쟁이 없어도 차별과 빈곤이 있으면 적극적 평화가 아니다. 두 개념을 바꿔 쓰는 실수가 많다.","example":"내전은 없지만 빈곤과 차별이 남은 사회","id":70},{"unit":"세계화와 평화·미래","name":"국제기구와 평화","formula":"국제기구가 분쟁 중재와 협력을 맡는다","note":"UN과 안전보장이사회, 평화유지군이 대표적이다. 강제력에 한계가 있다.","example":"UN 평화유지활동(PKO)","id":71},{"unit":"세계화와 평화·미래","name":"저출산의 원인","formula":"출산을 미루거나 줄이는 사회적 조건이 있다","note":"교육비·주거비 부담, 여성의 경력 단절, 결혼관 변화가 주요 원인이다.","example":"합계 출산율이 0.7명대까지 낮아졌다","id":72},{"unit":"세계화와 평화·미래","name":"고령화의 영향","formula":"생산 인구가 줄고 복지 부담이 늘어난다","note":"노인 부양 비율이 높아져 성장이 둔화된다. 연금과 의료 재정에 부담이 커진다.","example":"노인 빈곤율과 의료비 증가","id":73},{"unit":"세계화와 평화·미래","name":"인구 구조와 정책","formula":"인구 피라미드로 인구 구조를 읽는다","note":"저출산·고령화 대응은 보육·주거 지원, 정년 연장, 이민 등이 있다. 단기간에 해결하기 어렵다.","example":"고령 사회에서 초고령 사회로의 진입","id":74},{"unit":"세계화와 평화·미래","name":"지속가능한 발전","formula":"미래 세대의 필요를 해치지 않는 발전","note":"환경·경제·사회의 균형을 함께 본다. 세대 간 형평이 핵심이다.","example":"리우 선언, 유엔 지속가능발전목표(SDGs)","id":75},{"unit":"세계화와 평화·미래","name":"탄소 중립","formula":"배출한 탄소를 흡수·상쇄해 순배출을 0으로 만든다","note":"재생 에너지 전환, 에너지 효율 향상, 숲 조성이 함께 필요하다. 산업 구조 전환에 비용이 든다.","example":"2050 탄소 중립 목표","id":76},{"unit":"세계화와 평화·미래","name":"공정 무역과 세계시민","formula":"생산자에게 정당한 대가를 주는 무역, 세계 시민의 책임","note":"소비자의 선택이 생산자의 삶에 영향을 준다. 인권과 환경을 함께 고려한다.","example":"공정 무역 커피, 착한 소비","id":77},{"unit":"세계화와 평화·미래","name":"세계시민 의식","formula":"국경을 넘어 인류 공동의 문제에 참여한다","note":"기후 변화·난민·감염병은 한 나라로 해결할 수 없다. 협력과 연대가 필요하다.","example":"난민 지원, 국제 구호 활동","id":78}];
+</script>
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 수식 렌더러 (외부 라이브러리 없음) ================= */
+  var SYM = {
+    pm:'±', mp:'∓', times:'×', div:'÷', cdot:'·', le:'≤', ge:'≥', ne:'≠', approx:'≈',
+    infty:'∞', alpha:'α', beta:'β', gamma:'γ', delta:'δ', theta:'θ', pi:'π', omega:'ω',
+    sigma:'σ', Sigma:'Σ', sum:'Σ', prime:'′', to:'→', Rightarrow:'⇒', iff:'⟺',
+    forall:'∀', cup:'∪', cap:'∩', varnothing:'∅', emptyset:'∅',
+    cdots:'⋯', ldots:'…', dots:'…', vdots:'⋮', because:'∵', therefore:'∴'
+  };
+  function esc(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var SQSIGN = '<svg class="sqsign" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M0.9 14.4L3.5 18.8L9.3 1.5" fill="none" stroke="currentColor" stroke-width="1.35" ' +
+    'vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  var MBL = '<span class="mbrk"><svg viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M8.3 1.3C3.2 9 3.2 31 8.3 38.7" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span>';
+  var MBR = '<span class="mbrk r"><svg viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M1.7 1.3C6.8 9 6.8 31 1.7 38.7" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span>';
+  function tex(src){
+    if (src === null || src === undefined) return '';
+    var s = String(src), i = 0;
+    if (s.indexOf('\\') < 0){
+      // 한글·영문 산문은 기울임 없이 그대로. ^{} _{} 로 위·아래첨자만 지원.
+      var h = esc(s)
+        .replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>')
+        .replace(/_\{([^{}]*)\}/g, '<sub>$1</sub>')
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      return '<span class="eq ptxt">' + h + '</span>';
+    }
+
+    function group(){
+      i++;                       // '{'
+      var out = body('}');
+      i++;                       // '}'
+      return out;
+    }
+    function rawGroup(){
+      i++;                       // '{'
+      var depth = 1, st = i;
+      while (i < s.length){
+        if (s[i] === '{') depth++;
+        else if (s[i] === '}'){ depth--; if (!depth) break; }
+        i++;
+      }
+      var r = s.slice(st, i);
+      i++;
+      return r;
+    }
+    function arg(){
+      if (s[i] === '{') return group();
+      if (s[i] === '\\') return cmd();
+      if (i >= s.length) return '';
+      var c = s[i]; i++;
+      if (/[A-Za-z]/.test(c)) return '<i>' + c + '</i>';
+      return esc(c);
+    }
+    function delim(){
+      var d = s[i];
+      if (d === undefined) return '';
+      if (d === '\\'){
+        i++;
+        var j2 = i;
+        while (j2 < s.length && /[A-Za-z]/.test(s[j2])) j2++;
+        var nm = s.slice(i, j2); i = j2;
+        return SYM[nm] || '';
+      }
+      i++;
+      return d === '.' ? '' : d;
+    }
+    function cmd(){
+      i++;                       // '\\'
+      var j = i;
+      while (j < s.length && /[A-Za-z]/.test(s[j])) j++;
+      var name = s.slice(i, j); i = j;
+      if (!name){ i++; return '<span class="ts"></span><wbr>'; }
+      switch (name){
+        case 'frac': case 'dfrac': {
+          var fa = arg(), fb = arg();
+          return '<span class="frac"><span class="fn">' + fa + '</span><span class="fd">' + fb + '</span></span>';
+        }
+        case 'sqrt': {
+          var idx = '';
+          if (s[i] === '['){
+            var k = s.indexOf(']', i);
+            if (k > 0){ idx = s.slice(i + 1, k); i = k + 1; }
+          }
+          var ra = arg();
+          return '<span class="sqrt">' + (idx ? '<span class="sqidx">' + tex(idx) + '</span>' : '') +
+                 SQSIGN + '<span class="sqbody">' + ra + '</span></span>';
+        }
+        case 'mat': {
+          var inner = rawGroup();
+          var rows = inner.split(';').map(function(r){
+            return r.split(',').map(function(c){ return tex(c); });
+          });
+          var ncol = 0;
+          rows.forEach(function(r){ if (r.length > ncol) ncol = r.length; });
+          var h = '<span class="mat">' + MBL + '<span class="mgrid" style="grid-template-columns:repeat(' +
+                  ncol + ',auto)">';
+          rows.forEach(function(r){
+            for (var k2 = 0; k2 < ncol; k2++){
+              h += '<span class="mcell">' + (r[k2] === undefined ? '' : r[k2]) + '</span>';
+            }
+          });
+          h += '</span>' + MBR + '</span>';
+          return h;
+        }
+        case 'text': case 'mathrm': case 'textrm': {
+          var raw = rawGroup();
+          return '<span class="' + (name === 'mathrm' ? 'mrm' : 'mtext') + '">' + esc(raw) + '</span>';
+        }
+        case 'overline': return '<span class="ovl">' + arg() + '</span>';
+        case 'abs': return '<span class="abs">' + arg() + '</span>';
+        case 'left': {
+          // \left ... \right 는 한 덩어리로 묶어 줄바꿈되지 않게 한다
+          var open = delim();
+          var start = i, depth = 0, k3 = i, end = -1;
+          while (k3 < s.length){
+            var ch3 = s[k3];
+            if (ch3 === '{') depth++;
+            else if (ch3 === '}') depth--;
+            else if (depth === 0 && ch3 === '\\' && s.substr(k3, 6) === '\\right'){ end = k3; break; }
+            k3++;
+          }
+          if (end < 0) return '<span class="brk">' + esc(open) + '</span>';
+          var inner3 = s.slice(start, end);
+          i = end + 6;
+          var close3 = delim();
+          return '<span class="nw">' + esc(open) + tex(inner3) + esc(close3) + '</span>';
+        }
+        case 'right': {
+          var d2 = delim();
+          return d2 ? '<span class="brk">' + esc(d2) + '</span>' : '';
+        }
+        default:
+          if (!SYM[name]) return '';
+          if (s[i] === ' ') i++;                 // 기호 뒤 공백은 기호 여백으로 대신한다
+          return '<span class="op">' + esc(SYM[name]) + '</span>';
+      }
+    }
+    function body(stop){
+      var out = '';
+      while (i < s.length){
+        var c = s[i];
+        if (stop && c === stop) break;
+        if (c === '\\'){ out += cmd(); continue; }
+        if (c === '{'){ out += '<span class="grp">' + group() + '</span>'; continue; }
+        if (c === '}'){ i++; continue; }
+        if (c === '^' || c === '_'){
+          i++;
+          out += '<span class="' + (c === '^' ? 'sp' : 'sb') + '">' + arg() + '</span>';
+          continue;
+        }
+        if (c === ','){ i++; out += ',<wbr>'; continue; }
+        if (c === ' '){ i++; out += ' '; continue; }
+        if (/[A-Za-z]/.test(c)){
+          var j3 = i;
+          while (j3 < s.length && /[A-Za-z]/.test(s[j3])) j3++;
+          out += '<i>' + s.slice(i, j3) + '</i>'; i = j3; continue;
+        }
+        out += esc(c); i++;
+      }
+      return out;
+    }
+    return '<span class="eq">' + body('') + '</span>';
+  }
+
+  /* ================= 데이터 · 저장소 ================= */
+  var UNITS = ['통합적 관점과 행복', '자연환경과 인간·문화', '생활공간과 인권·헌법', '시장경제와 금융·사회정의', '세계화와 평화·미래'];
+  var BY_ID = {};
+  DATA.forEach(function(d){ BY_ID[d.id] = d; });
+
+  var store = (function(){
+    var mem = {}, ok = false;
+    try { localStorage.setItem('__soc_t', '1'); localStorage.removeItem('__soc_t'); ok = true; } catch (e){ ok = false; }
+    return {
+      get: function(k, dflt){
+        try {
+          var raw = ok ? localStorage.getItem(k) : mem[k];
+          if (raw === null || raw === undefined) return dflt;
+          return JSON.parse(raw);
+        } catch (e){ return dflt; }
+      },
+      set: function(k, v){
+        try { var str = JSON.stringify(v); if (ok) localStorage.setItem(k, str); else mem[k] = str; } catch (e){}
+      }
+    };
+  })();
+
+  var LEARNED_KEY = 'social.learned.v1';
+  var CONFUSED_KEY = 'social.confused.v1';
+  var SESSION_KEY = 'social.session.v1';
+  var QUIZ_KEY = 'social.quiz.v1';
+  var CONFUSED_FILTER = '★ 헷갈려요';
+  var ALL = '전체';
+
+  var savedSession = store.get(SESSION_KEY, null) || {};
+  var learned = {};
+  var confused = {};
+  (store.get(LEARNED_KEY, []) || []).forEach(function(id){ if (BY_ID[id]) learned[id] = 1; });
+  (store.get(CONFUSED_KEY, []) || []).forEach(function(id){ if (BY_ID[id]) confused[id] = 1; });
+  function count(o){ return Object.keys(o).length; }
+  function save(){
+    store.set(LEARNED_KEY, Object.keys(learned).map(Number));
+    store.set(CONFUSED_KEY, Object.keys(confused).map(Number));
+    updateProgress();
+  }
+
+  /* ================= 공통 ================= */
+  function $(id){ return document.getElementById(id); }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+  }
+  function updateProgress(){
+    var n = count(learned);
+    $('progBar').style.width = (n / DATA.length * 100) + '%';
+    $('progTxt').innerHTML = '외웠어요 <b>' + n + '</b> / ' + DATA.length;
+    $('confTxt').innerHTML = '★ 헷갈려요 <b>' + count(confused) + '</b>';
+    $('infoLearned').textContent = n;
+    $('infoConfused').textContent = count(confused);
+    $('confCount').textContent = count(confused);
+    $('listRate').textContent = '진도 ' + Math.round(n / DATA.length * 100) + '%';
+  }
+
+  /* ================= 탭 ================= */
+  var currentView = 'card';
+  function go(view, opts){
+    currentView = view;
+    var vs = document.querySelectorAll('.view');
+    for (var i = 0; i < vs.length; i++) vs[i].classList.toggle('hidden', vs[i].id !== 'view-' + view);
+    var ts = document.querySelectorAll('.tab');
+    for (var j = 0; j < ts.length; j++) ts[j].classList.toggle('on', ts[j].dataset.view === view);
+    if (view === 'card') renderCard(opts || {});
+    if (view === 'list') renderList();
+    window.scrollTo(0, 0);
+  }
+  var tabs = document.querySelectorAll('.tab');
+  for (var ti = 0; ti < tabs.length; ti++){
+    tabs[ti].addEventListener('click', function(){ go(this.dataset.view); saveSession(); });
+  }
+
+  /* ================= 카드 ================= */
+  var cardEl = $('card');
+  var cardFilters = [ALL, CONFUSED_FILTER].concat(UNITS);
+  var cardFilter = cardFilters.indexOf(savedSession.filter) >= 0 ? savedSession.filter : ALL;
+  var curId = (typeof savedSession.id === 'number' && BY_ID[savedSession.id]) ? savedSession.id : null;
+  var flipped = false;
+
+  var cf = $('cardFilter');
+  cf.innerHTML = cardFilters.map(function(c){
+    var label = (c === ALL) ? '전체 ' + DATA.length + '개' : c;
+    return '<option value="' + c + '">' + label + '</option>';
+  }).join('');
+  cf.value = cardFilter;
+  cf.addEventListener('change', function(){
+    cardFilter = cf.value;
+    curId = null;
+    renderCard();
+    saveSession();
+  });
+
+  function cardPool(){
+    if (cardFilter === ALL) return DATA;
+    if (cardFilter === CONFUSED_FILTER) return DATA.filter(function(d){ return confused[d.id]; });
+    return DATA.filter(function(d){ return d.unit === cardFilter; });
+  }
+  function poolIndex(pool){
+    for (var k = 0; k < pool.length; k++){ if (pool[k].id === curId) return k; }
+    return -1;
+  }
+  function saveSession(){
+    store.set(SESSION_KEY, { view: currentView, filter: cardFilter, id: curId });
+  }
+  function setFlip(v){
+    flipped = v;
+    cardEl.classList.toggle('flipped', v);
+  }
+  cardEl.addEventListener('click', function(){ setFlip(!flipped); });
+
+  function renderCard(opts){
+    opts = opts || {};
+    var pool = cardPool();
+    if (!pool.length && cardFilter === CONFUSED_FILTER){
+      if (!opts.silent) toast('★ 헷갈려요 카드가 없어서 전체로 돌아왔어요');
+      cardFilter = ALL;
+      cf.value = ALL;
+      curId = null;
+      pool = cardPool();
+    }
+    if (!pool.length) return;
+    var idx = poolIndex(pool);
+    if (idx < 0) idx = 0;
+    curId = pool[idx].id;
+    var d = pool[idx];
+
+    $('cardUnit').textContent = d.unit;
+    $('backUnit').textContent = d.unit;
+    $('cardName').innerHTML = '<span class="eq">' + tex(d.name) + '</span>';
+    $('backName').innerHTML = tex(d.name);
+    $('cardFormula').innerHTML = tex(d.formula);
+    $('cardNote').innerHTML = tex(d.note);
+    $('cardExample').innerHTML = tex(d.example);
+    $('cardPos').innerHTML = (idx + 1) + ' / ' + pool.length + '<small>' +
+      (cardFilter === ALL ? '탭해서 뒤집기' : cardFilter) + '</small>';
+    $('btnLearned').classList.toggle('on', !!learned[d.id]);
+    $('btnConfused').classList.toggle('on', !!confused[d.id]);
+    setFlip(false);
+  }
+  function moveCard(delta){
+    var pool = cardPool();
+    if (!pool.length) return;
+    var idx = poolIndex(pool);
+    if (idx < 0) idx = 0;
+    idx = (idx + delta + pool.length) % pool.length;
+    curId = pool[idx].id;
+    renderCard();
+    saveSession();
+  }
+  $('btnPrev').addEventListener('click', function(){ moveCard(-1); });
+  $('btnNext').addEventListener('click', function(){ moveCard(1); });
+
+  function toggleMark(set, d, onMsg, offMsg){
+    var before = Math.max(poolIndex(cardPool()), 0);
+    if (set[d.id]) { delete set[d.id]; toast(offMsg); }
+    else { set[d.id] = 1; toast(onMsg); }
+    save();
+    var pool = cardPool();
+    if (pool.length && poolIndex(pool) < 0) curId = pool[Math.min(before, pool.length - 1)].id;
+    renderCard();
+    saveSession();
+  }
+  $('btnLearned').addEventListener('click', function(){
+    var pool = cardPool();
+    var d = pool[poolIndex(pool)];
+    if (!d) return;
+    toggleMark(learned, d, '✓ 외웠어요에 담았어요', '✓ 표시를 지웠어요');
+  });
+  $('btnConfused').addEventListener('click', function(){
+    var pool = cardPool();
+    var d = pool[poolIndex(pool)];
+    if (!d) return;
+    toggleMark(confused, d, '★ 헷갈려요에 담았어요', '★ 표시를 지웠어요');
+  });
+
+  /* ================= 퀴즈 ================= */
+  var quiz = { scope: 'all', dir: 'n2f', qs: [], i: 0, correct: 0, wrong: [], answered: false, chosen: null };
+
+  function makeOptions(item, dir, source){
+    var key = (dir === 'n2f') ? 'formula' : 'name';
+    var answer = item[key];
+    var others = shuffle(source.filter(function(x){ return x.id !== item.id; }));
+    var picked = [];
+    for (var k = 0; k < others.length && picked.length < 3; k++){
+      var v = others[k][key];
+      if (v !== answer && picked.indexOf(v) === -1) picked.push(v);
+    }
+    return shuffle(picked.concat([answer]));
+  }
+
+  function saveQuiz(){
+    if (!quiz.qs.length || !quiz.qs[quiz.i]){ store.set(QUIZ_KEY, null); return; }
+    store.set(QUIZ_KEY, {
+      scope: quiz.scope,
+      dir: quiz.dir,
+      qs: quiz.qs.map(function(q){ return { id: q.item.id, dir: q.dir }; }),
+      i: quiz.i,
+      correct: quiz.correct,
+      wrong: quiz.wrong.slice(),
+      chosen: quiz.answered ? quiz.chosen : null
+    });
+  }
+
+  function restoreQuiz(){
+    var s = store.get(QUIZ_KEY, null);
+    if (!s || !s.qs || !s.qs.length) return false;
+    if (typeof s.i !== 'number' || s.i < 0 || s.i >= s.qs.length) return false;
+    for (var k = 0; k < s.qs.length; k++){ if (!BY_ID[s.qs[k].id]) return false; }
+    quiz.scope = (s.scope === 'confused') ? 'confused' : 'all';
+    quiz.dir = (s.dir === 'f2n' || s.dir === 'mix') ? s.dir : 'n2f';
+    quiz.qs = s.qs.map(function(q){
+      var item = BY_ID[q.id];
+      var dir = (q.dir === 'f2n') ? 'f2n' : 'n2f';
+      return { item: item, dir: dir, opts: makeOptions(item, dir, DATA) };
+    });
+    quiz.i = s.i;
+    quiz.correct = Number(s.correct) || 0;
+    quiz.wrong = Array.isArray(s.wrong) ? s.wrong.filter(function(id){ return !!BY_ID[id]; }) : [];
+    quiz.answered = false;
+    quiz.chosen = null;
+
+    var sc = document.querySelector('input[name="scope"][value="' + quiz.scope + '"]');
+    if (sc) sc.checked = true;
+    var dr = document.querySelector('input[name="dir"][value="' + quiz.dir + '"]');
+    if (dr) dr.checked = true;
+
+    $('quizStart').classList.add('hidden');
+    $('quizResult').classList.add('hidden');
+    $('quizPlay').classList.remove('hidden');
+    $('qTotal').textContent = String(quiz.qs.length);
+    renderQuestion();
+    if (typeof s.chosen === 'string'){
+      quiz.answered = true;
+      quiz.chosen = s.chosen;
+      paintAnswer();
+    }
+    return true;
+  }
+
+  function startQuiz(onlyWrong){
+    var pool;
+    if (onlyWrong){
+      pool = quiz.wrong.map(function(id){ return BY_ID[id]; }).filter(Boolean);
+    } else {
+      pool = (quiz.scope === 'confused') ? DATA.filter(function(d){ return confused[d.id]; }) : DATA.slice();
+    }
+    if (!pool.length){
+      toast('★ 헷갈려요 카드가 없어요. 먼저 표시해 주세요.');
+      return;
+    }
+    var picked = shuffle(pool).slice(0, Math.min(10, pool.length));
+    quiz.qs = picked.map(function(item){
+      var dir = (quiz.dir === 'mix') ? (Math.random() < 0.5 ? 'n2f' : 'f2n') : quiz.dir;
+      return { item: item, dir: dir, opts: makeOptions(item, dir, DATA) };
+    });
+    quiz.i = 0; quiz.correct = 0; quiz.wrong = []; quiz.answered = false; quiz.chosen = null;
+    $('quizStart').classList.add('hidden');
+    $('quizResult').classList.add('hidden');
+    $('quizPlay').classList.remove('hidden');
+    $('qTotal').textContent = String(quiz.qs.length);
+    renderQuestion();
+    saveQuiz();
+  }
+
+  function renderQuestion(){
+    var q = quiz.qs[quiz.i];
+    var n2f = (q.dir === 'n2f');
+    quiz.answered = false;
+    quiz.chosen = null;
+    $('qNum').textContent = String(quiz.i + 1);
+    $('qScore').textContent = '정답 ' + quiz.correct;
+    $('qBarFill').style.width = (quiz.i / quiz.qs.length * 100) + '%';
+    $('qVerb').textContent = n2f ? '이 개념의 핵심 내용은?' : '이 내용의 개념명은?';
+    $('qStem').innerHTML = n2f
+      ? '<div class="qname">' + tex(q.item.name) + '</div>'
+      : '<div class="eq">' + tex(q.item.formula) + '</div>';
+
+    var box = $('qOpts');
+    box.innerHTML = '';
+    q.opts.forEach(function(v, k){
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.setAttribute('type', 'button');
+      var inner = (q.dir === 'n2f') ? '<span class="eq">' + tex(v) + '</span>' : '<span class="nm">' + tex(v) + '</span>';
+      b.innerHTML = '<span class="num">' + (k + 1) + '</span><span class="otext">' + inner + '</span>';
+      b.addEventListener('click', function(){ choose(v); });
+      box.appendChild(b);
+    });
+    $('qFeedback').classList.add('hidden');
+    $('qFeedback').innerHTML = '';
+    $('btnNextQ').classList.add('hidden');
+  }
+
+  function choose(v){
+    if (quiz.answered) return;
+    var q = quiz.qs[quiz.i];
+    var key = (q.dir === 'n2f') ? 'formula' : 'name';
+    var answer = q.item[key];
+    quiz.answered = true;
+    quiz.chosen = v;
+    var right = (v === answer);
+    if (right) quiz.correct += 1;
+    else {
+      if (quiz.wrong.indexOf(q.item.id) < 0) quiz.wrong.push(q.item.id);
+      if (!confused[q.item.id]){ confused[q.item.id] = 1; save(); }
+    }
+    paintAnswer();
+    saveQuiz();
+  }
+
+  function paintAnswer(){
+    var q = quiz.qs[quiz.i];
+    var key = (q.dir === 'n2f') ? 'formula' : 'name';
+    var answer = q.item[key];
+    var btns = $('qOpts').children;
+    for (var k = 0; k < btns.length; k++){
+      var b = btns[k];
+      var val = q.opts[k];
+      b.disabled = true;
+      if (val === answer) b.classList.add('correct');
+      else if (val === quiz.chosen) b.classList.add('wrong');
+    }
+    var fb = $('qFeedback');
+    var ok = (quiz.chosen === answer);
+    var autoAdded = !ok && confused[q.item.id];
+    fb.innerHTML =
+      '<div class="res ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ 정답이에요' : '✕ 아쉬워요') + '</div>' +
+      '<div class="fname2">' + tex(q.item.name) + '</div>' +
+      '<div class="eq">' + tex(q.item.formula) + '</div>' +
+      '<div class="fc">' + tex(q.item.note) + '</div>' +
+      (ok ? '' : '<div class="auto">★ 헷갈려요에 담았어요</div>');
+    fb.classList.remove('hidden');
+    $('qScore').textContent = '정답 ' + quiz.correct;
+    var last = (quiz.i >= quiz.qs.length - 1);
+    var nb = $('btnNextQ');
+    nb.textContent = last ? '결과 보기 →' : '다음 문제 →';
+    nb.classList.remove('hidden');
+  }
+
+  $('btnStartQuiz').addEventListener('click', function(){
+    var sc = document.querySelector('input[name="scope"]:checked');
+    var dr = document.querySelector('input[name="dir"]:checked');
+    quiz.scope = sc ? sc.value : 'all';
+    quiz.dir = dr ? dr.value : 'n2f';
+    startQuiz(false);
+  });
+  $('btnNextQ').addEventListener('click', function(){
+    if (quiz.i < quiz.qs.length - 1){
+      quiz.i += 1;
+      renderQuestion();
+      saveQuiz();
+    } else {
+      showResult();
+    }
+  });
+  $('btnAbortQuiz').addEventListener('click', function(){
+    store.set(QUIZ_KEY, null);
+    quiz.qs = []; quiz.i = 0; quiz.correct = 0; quiz.wrong = [];
+    $('quizPlay').classList.add('hidden');
+    $('quizResult').classList.add('hidden');
+    $('quizStart').classList.remove('hidden');
+  });
+
+  function showResult(){
+    $('quizPlay').classList.add('hidden');
+    $('quizResult').classList.remove('hidden');
+    var total = quiz.qs.length;
+    $('rScore').innerHTML = quiz.correct + '<span> / ' + total + '</span>';
+    var rate = total ? quiz.correct / total : 0;
+    $('rMsg').textContent = rate === 1 ? '완벽해요! 이 단원은 끝났어요.'
+      : rate >= 0.8 ? '아주 좋아요. 틀린 것만 한 번 더 보면 돼요.'
+      : rate >= 0.5 ? '절반은 넘었어요. ★에 담긴 개념을 다시 봐요.'
+      : '틀린 개념은 ★에 담겼어요. 카드로 한 번 훑고 다시 도전해요.';
+    var wr = $('rWrongs');
+    wr.innerHTML = quiz.wrong.length
+      ? quiz.wrong.map(function(id){
+          var d = BY_ID[id];
+          return '<div class="wrow"><div class="wt">' + tex(d.name) + '</div>' +
+                 '<div class="wm">' + tex(d.formula) + '</div></div>';
+        }).join('')
+      : '<div class="empty" style="padding:12px 0">틀린 문제가 없어요</div>';
+    $('btnRetryWrong').disabled = !quiz.wrong.length;
+    store.set(QUIZ_KEY, null);
+  }
+  $('btnRetryWrong').addEventListener('click', function(){ startQuiz(true); });
+  $('btnNewQuiz').addEventListener('click', function(){
+    quiz.qs = []; quiz.wrong = [];
+    $('quizResult').classList.add('hidden');
+    $('quizStart').classList.remove('hidden');
+  });
+
+  /* ================= 목록 ================= */
+  var listMode = ALL;
+  var chipsBox = $('catChips');
+  var chipDefs = [{ v: ALL, t: '전체' }]
+    .concat(UNITS.map(function(u){ return { v: u, t: u }; }))
+    .concat([{ v: CONFUSED_FILTER, t: '★ 헷갈려요', cls: 'star' }, { v: '✓ 외웠어요', t: '✓ 외웠어요', cls: 'chk' }]);
+  chipsBox.innerHTML = chipDefs.map(function(c){
+    return '<button class="fchip ' + (c.cls || '') + (c.v === ALL ? ' on' : '') + '" data-v="' + c.v + '">' + c.t + '</button>';
+  }).join('');
+  chipsBox.addEventListener('click', function(e){
+    var b = e.target.closest('.fchip');
+    if (!b) return;
+    listMode = b.dataset.v;
+    var all = chipsBox.querySelectorAll('.fchip');
+    for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i] === b);
+    renderList();
+  });
+
+  var openIds = {};
+  function renderList(){
+    var kw = ($('search').value || '').trim().toLowerCase();
+    var list = DATA.filter(function(d){
+      if (listMode === CONFUSED_FILTER) return !!confused[d.id] && (!kw || match(d, kw));
+      if (listMode === '✓ 외웠어요') return !!learned[d.id] && (!kw || match(d, kw));
+      if (listMode !== ALL && d.unit !== listMode) return false;
+      return !kw || match(d, kw);
+    });
+    function match(d, k){
+      return (d.name + ' ' + d.note + ' ' + d.example + ' ' + d.unit + ' ' + d.formula).toLowerCase().indexOf(k) >= 0;
+    }
+    $('listCount').textContent = list.length;
+    var box = $('items');
+    if (!list.length){
+      box.innerHTML = '<div class="empty">해당하는 개념이 없어요</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(d){
+      var open = !!openIds[d.id];
+      return '<div class="item' + (open ? ' open' : '') + '" data-id="' + d.id + '">' +
+        '<div class="head">' +
+          '<span class="unit">' + d.unit + '</span>' +
+          '<span class="w">' + tex(d.name) + '</span>' +
+          '<span class="acts">' +
+            '<button class="mini star' + (confused[d.id] ? ' on' : '') + '" data-act="star" aria-label="헷갈려요">★</button>' +
+            '<button class="mini chk' + (learned[d.id] ? ' on' : '') + '" data-act="learn" aria-label="외웠어요">✓</button>' +
+          '</span>' +
+        '</div>' +
+        '<div class="preview">' + tex(d.formula) + '</div>' +
+        '<div class="detail">' +
+          '<div class="eq">' + tex(d.formula) + '</div>' +
+          '<div class="dn">' + tex(d.note) + '</div>' +
+          '<div class="de">' + tex(d.example) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  $('items').addEventListener('click', function(e){
+    var mini = e.target.closest('.mini');
+    var row = e.target.closest('.item');
+    if (!row) return;
+    var id = Number(row.dataset.id);
+    if (mini){
+      var act = mini.dataset.act;
+      if (act === 'star'){
+        if (confused[id]) delete confused[id]; else confused[id] = 1;
+      } else {
+        if (learned[id]) delete learned[id]; else learned[id] = 1;
+      }
+      save();
+      mini.classList.toggle('on', act === 'star' ? !!confused[id] : !!learned[id]);
+      if (listMode === CONFUSED_FILTER || listMode === '✓ 외웠어요') renderList();
+      e.stopPropagation();
+      return;
+    }
+    openIds[id] = !openIds[id];
+    row.classList.toggle('open', !!openIds[id]);
+  });
+  $('search').addEventListener('input', function(){ renderList(); });
+
+  /* ================= 정보 ================= */
+  var tbl = '';
+  UNITS.forEach(function(u){
+    tbl += '<tr><td>' + u + '</td><td>' + DATA.filter(function(d){ return d.unit === u; }).length + '개</td></tr>';
+  });
+  tbl += '<tr><td><b>합계</b></td><td>' + DATA.length + '개</td></tr>';
+  $('infoTbl').innerHTML = tbl;
+  $('btnReset').addEventListener('click', function(){
+    if (!window.confirm('외웠어요·헷갈려요 표시와 이어보기 기록을 모두 지울까요?')) return;
+    learned = {}; confused = {};
+    store.set(LEARNED_KEY, []); store.set(CONFUSED_KEY, []); store.set(SESSION_KEY, null); store.set(QUIZ_KEY, null);
+    updateProgress();
+    quiz.qs = [];
+    $('quizPlay').classList.add('hidden');
+    $('quizResult').classList.add('hidden');
+    $('quizStart').classList.remove('hidden');
+    renderCard({ silent: true });
+    toast('학습 기록을 지웠어요');
+  });
+
+  /* ================= 시작 ================= */
+  $('brandSub').textContent = '2022 개정 · ' + DATA.length + '개';
+  $('scopeAllLabel').textContent = '전체 ' + DATA.length + '개';
+  updateProgress();
+  var startView = (savedSession.view === 'quiz' || savedSession.view === 'list' || savedSession.view === 'info' || savedSession.view === 'card')
+    ? savedSession.view : 'card';
+  if (/[?&]v=quiz/.test(location.search)) startView = 'quiz';
+  if (startView === 'quiz'){
+    go('quiz');
+    restoreQuiz();
+  } else {
+    go(startView);
+  }
+  saveSession();
+})();
+</script>
+</body>
+</html>

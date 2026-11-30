@@ -4,3 +4,4 @@ make_icons.py
 index.template.html
 data.json
 make_data.py
+tools/
