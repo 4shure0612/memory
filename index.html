@@ -86,6 +86,8 @@
   .backhanja{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; font-size:15px; color:#4a5a86; letter-spacing:2px;}
   .chars{background:#f6f8fd; border:1px solid #e7ecf8; border-radius:14px; padding:12px 13px; font-size:14px;
     color:#3f4c6b; line-height:1.85; margin:10px 0 12px;}
+  .chars .tok{display:inline-block; white-space:nowrap; margin:0 8px 3px 0;}
+  .chars .dot{color:#c2cade; margin-right:8px;}
   .chars b{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; font-size:16px; color:var(--navy); margin-right:2px;}
   .seclabel{font-size:11.5px; font-weight:800; color:#8d97ad; letter-spacing:.6px; margin-bottom:3px;}
   .meaning{font-size:17px; font-weight:700; color:#1f2a45; line-height:1.5;}
@@ -198,7 +200,9 @@
   .mini.star.on{color:#a06c12; background:var(--star-soft);}
   .item .detail{display:none; margin-top:10px; border-top:1px dashed #e6eaf4; padding-top:10px;}
   .item.open .detail{display:block;}
-  .item .detail .chars2{font-size:13px; color:#3f4c6b; line-height:1.8;}
+  .item .detail .chars2{font-size:13px; color:#3f4c6b; line-height:1.9;}
+  .item .detail .chars2 .tok{display:inline-block; white-space:nowrap; margin:0 7px 2px 0;}
+  .item .detail .chars2 b{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; color:var(--navy); margin-right:2px;}
   .item .detail .ex{font-size:13px; color:#5d6884; margin-top:6px; padding-left:10px; border-left:3px solid #dfe5f4;}
   .empty{text-align:center; color:#98a2b8; font-size:14px; padding:36px 0;}
 
@@ -512,8 +516,8 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
     $('backHanja').textContent = d.hanja;
     $('cardChars').innerHTML = d.chars.split(' · ').map(function(t){
       const p = t.split(' ');
-      return '<b>' + p[0] + '</b> ' + p.slice(1).join(' ');
-    }).join(' &nbsp;·&nbsp; ');
+      return '<span class="tok"><b>' + p[0] + '</b> ' + p.slice(1).join(' ') + '</span>';
+    }).join('<span class="dot">·</span>');
     $('cardMeaning').textContent = d.meaning;
     $('cardExample').textContent = d.example;
     $('cardPos').innerHTML = (cardIdx + 1) + ' / ' + pool.length + '<small>' + (cardFilter === '전체' ? '탭해서 뒤집기' : cardFilter) + '</small>';
@@ -770,7 +774,10 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
           '</span>' +
         '</div>' +
         '<div class="detail">' +
-          '<div class="chars2">' + escapeHtml(d.chars) + '</div>' +
+          '<div class="chars2">' + d.chars.split(' · ').map(function(t){
+            const p = t.split(' ');
+            return '<span class="tok"><b>' + p[0] + '</b> ' + p.slice(1).join(' ') + '</span>';
+          }).join('<span class="dot">·</span>') + '</div>' +
           '<div class="seclabel" style="margin-top:8px">뜻</div>' +
           '<div style="font-size:13.5px;color:#2a3450">' + escapeHtml(d.meaning) + '</div>' +
           '<div class="ex">' + escapeHtml(d.example) + '</div>' +
