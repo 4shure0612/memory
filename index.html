@@ -159,6 +159,7 @@
   .feedback .auto{display:inline-block; margin-top:8px; font-size:11.5px; font-weight:800; color:#a06c12; background:var(--star-soft);
     border-radius:99px; padding:3px 10px;}
   .nextbtn{width:100%; height:56px; margin-top:12px; border-radius:16px; background:var(--navy); color:#fff; font-weight:800; font-size:16px;}
+  .qabort{display:block; width:100%; margin-top:10px; padding:8px; font-size:12.5px; font-weight:700; color:#98a2b8;}
 
   .score{text-align:center; padding:10px 0 4px;}
   .score .big{font-size:52px; font-weight:800; color:var(--navy); line-height:1;}
@@ -321,6 +322,7 @@
       <div class="opts" id="qOpts"></div>
       <div class="feedback hidden" id="qFeedback"></div>
       <button class="nextbtn hidden" id="btnNextQ">다음 문제 →</button>
+      <button class="qabort" id="btnAbortQuiz">퀴즈 그만두고 처음으로</button>
     </div>
 
     <div id="quizResult" class="panel hidden">
@@ -366,6 +368,7 @@
     <div class="box">
       <h3>학습 기록</h3>
       <p>✓ 외웠어요와 ★ 헷갈려요 표시는 이 기기의 브라우저에 자동 저장됩니다. 앱을 닫아도 그대로 남아요.</p>
+      <p>보던 카드 위치·주제·한자 가리기 설정과 풀던 퀴즈도 함께 저장돼서, 다시 열면 그 자리부터 이어져요.</p>
       <p style="margin-bottom:12px">외웠어요 <b id="infoLearned">0</b>개 · 헷갈려요 <b id="infoConfused">0</b>개</p>
       <button class="reset" id="btnReset">학습 기록 초기화</button>
     </div>
@@ -374,7 +377,7 @@
       <p>고등 국어 내신·모의고사·수능 지문과 선지에 자주 나오는 사자성어 100개를 상황·위기, 태도·교훈, 인간관계·처세, 노력·성취, 비판·풍자로 나눠 담았습니다.</p>
       <p style="margin:0">한자·음훈은 표준국어대사전 표기를 기준으로 정리했습니다.</p>
     </div>
-    <p class="tiny">사자성어 100 · 학습용 웹앱 v1.0<br>만든 날 2026년 11월 30일</p>
+    <p class="tiny">사자성어 100 · 학습용 웹앱 v1.1<br>만든 날 2026년 11월 30일</p>
   </section>
 </main>
 
@@ -428,6 +431,12 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
     };
   })();
 
+  /* 저장 키: 학습 표시는 v1, 이어보기 상태는 session·quiz */
+  const SESSION_KEY = 'saja.session.v1';
+  const QUIZ_KEY = 'saja.quiz.v1';
+  const CONFUSED_FILTER = '★ 헷갈려요';
+  const savedSession = store.get(SESSION_KEY, null) || {};
+
   const learned = new Set(store.get('saja.learned.v1', []));
   const confused = new Set(store.get('saja.confused.v1', []));
   function save(){
@@ -466,37 +475,64 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
   }
 
   /* ---------- 탭 ---------- */
-  function go(view){
+  let currentView = 'card';
+  function go(view, silent){
+    currentView = view;
     document.querySelectorAll('.view').forEach(function(v){
       v.classList.toggle('hidden', v.id !== 'view-' + view);
     });
     document.querySelectorAll('.tab').forEach(function(t){
       t.classList.toggle('on', t.dataset.view === view);
     });
-    if (view === 'card') renderCard();
+    if (view === 'card') renderCard({ silent: silent === true });
     if (view === 'list') renderList();
     window.scrollTo(0, 0);
   }
   document.querySelectorAll('.tab').forEach(function(t){
-    t.addEventListener('click', function(){ go(t.dataset.view); });
+    t.addEventListener('click', function(){ go(t.dataset.view); saveSession(); });
   });
 
   /* ---------- 카드 모드 ---------- */
   const cardEl = $('card');
-  let cardFilter = '전체';
-  let cardIdx = 0;
+  const cardFilters = ['전체', CONFUSED_FILTER].concat(CATS);
+  let cardFilter = cardFilters.indexOf(savedSession.filter) >= 0 ? savedSession.filter : '전체';
+  let curId = (typeof savedSession.id === 'number') ? savedSession.id : null;
   let flipped = false;
 
   const cf = $('cardFilter');
-  const opts0 = ['전체'].concat(CATS);
-  cf.innerHTML = opts0.map(function(c){
+  cf.innerHTML = cardFilters.map(function(c){
     return '<option value="' + c + '">' + (c === '전체' ? '전체 100개' : c) + '</option>';
   }).join('');
-  cf.addEventListener('change', function(){ cardFilter = cf.value; cardIdx = 0; renderCard(); });
+  cf.value = cardFilter;
+  cf.addEventListener('change', function(){
+    cardFilter = cf.value;
+    curId = null;            // 필터를 바꾸면 그 목록의 첫 카드부터
+    renderCard();
+    saveSession();
+  });
 
   function cardPool(){
     if (cardFilter === '전체') return DATA;
+    if (cardFilter === CONFUSED_FILTER) return DATA.filter(function(d){ return confused.has(d.id); });
     return DATA.filter(function(d){ return d.category === cardFilter; });
+  }
+  function poolIndex(pool){
+    for (let k = 0; k < pool.length; k++){ if (pool[k].id === curId) return k; }
+    return -1;
+  }
+  function saveSession(){
+    store.set(SESSION_KEY, {
+      view: currentView,
+      filter: cardFilter,
+      id: curId,
+      hanja: document.body.classList.contains('hide-hanja')
+    });
+  }
+  function setHideHanja(on){
+    const b = $('btnHanja');
+    document.body.classList.toggle('hide-hanja', !!on);
+    b.classList.toggle('on', !!on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
   function setFlip(v){
     flipped = v;
@@ -504,12 +540,20 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
   }
   cardEl.addEventListener('click', function(){ setFlip(!flipped); });
 
-  function renderCard(){
-    const pool = cardPool();
+  function renderCard(opts){
+    let pool = cardPool();
+    if (!pool.length && cardFilter === CONFUSED_FILTER){
+      if (!opts || !opts.silent) toast('★ 헷갈려요 카드가 없어서 전체로 돌아왔어요');
+      cardFilter = '전체';
+      cf.value = '전체';
+      curId = null;
+      pool = cardPool();
+    }
     if (!pool.length) return;
-    if (cardIdx < 0) cardIdx = pool.length - 1;
-    if (cardIdx >= pool.length) cardIdx = 0;
-    const d = pool[cardIdx];
+    let idx = poolIndex(pool);
+    if (idx < 0) idx = 0;    // 저장된 카드가 이 목록에 없으면 첫 카드로
+    curId = pool[idx].id;
+    const d = pool[idx];
     $('cardWord').textContent = d.word;
     $('cardHanja').textContent = d.hanja;
     $('cardCat').textContent = d.category;
@@ -521,37 +565,102 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
     }).join('');
     $('cardMeaning').textContent = d.meaning;
     $('cardExample').textContent = d.example;
-    $('cardPos').innerHTML = (cardIdx + 1) + ' / ' + pool.length + '<small>' + (cardFilter === '전체' ? '탭해서 뒤집기' : cardFilter) + '</small>';
+    $('cardPos').innerHTML = (idx + 1) + ' / ' + pool.length + '<small>' + (cardFilter === '전체' ? '탭해서 뒤집기' : cardFilter) + '</small>';
     $('btnLearned').classList.toggle('on', learned.has(d.id));
     $('btnConfused').classList.toggle('on', confused.has(d.id));
     $('btnLearned').innerHTML = '<span class="ico">✓</span> ' + (learned.has(d.id) ? '외웠어요' : '외웠어요');
     $('btnConfused').innerHTML = '<span class="ico">★</span> ' + (confused.has(d.id) ? '헷갈려요' : '헷갈려요');
     setFlip(false);
   }
-  $('btnPrev').addEventListener('click', function(){ cardIdx--; renderCard(); });
-  $('btnNext').addEventListener('click', function(){ cardIdx++; renderCard(); });
+  function moveCard(delta){
+    const pool = cardPool();
+    if (!pool.length) return;
+    let idx = poolIndex(pool);
+    if (idx < 0) idx = 0;
+    idx = (idx + delta + pool.length) % pool.length;
+    curId = pool[idx].id;
+    renderCard();
+    saveSession();
+  }
+  $('btnPrev').addEventListener('click', function(){ moveCard(-1); });
+  $('btnNext').addEventListener('click', function(){ moveCard(1); });
+  function toggleMark(set, d, onMsg, offMsg){
+    const before = Math.max(poolIndex(cardPool()), 0);
+    if (set.has(d.id)) { set.delete(d.id); toast(offMsg); }
+    else { set.add(d.id); toast(onMsg); }
+    save();
+    const pool = cardPool();
+    // ★ 헷갈려요 목록에서 빠지면 같은 자리에 오는 다음 카드를 보여 준다
+    if (pool.length && poolIndex(pool) < 0) curId = pool[Math.min(before, pool.length - 1)].id;
+    renderCard();
+    saveSession();
+  }
   $('btnLearned').addEventListener('click', function(){
-    const pool = cardPool(); const d = pool[cardIdx];
-    if (learned.has(d.id)) { learned.delete(d.id); toast('✓ 표시를 지웠어요'); }
-    else { learned.add(d.id); toast('✓ 외웠어요에 담았어요'); }
-    save(); renderCard();
+    const d = cardPool()[poolIndex(cardPool())];
+    if (!d) return;
+    toggleMark(learned, d, '✓ 외웠어요에 담았어요', '✓ 표시를 지웠어요');
   });
   $('btnConfused').addEventListener('click', function(){
-    const pool = cardPool(); const d = pool[cardIdx];
-    if (confused.has(d.id)) { confused.delete(d.id); toast('★ 표시를 지웠어요'); }
-    else { confused.add(d.id); toast('★ 헷갈려요에 담았어요'); }
-    save(); renderCard();
+    const d = cardPool()[poolIndex(cardPool())];
+    if (!d) return;
+    toggleMark(confused, d, '★ 헷갈려요에 담았어요', '★ 표시를 지웠어요');
   });
-  const bh = $('btnHanja');
-  bh.addEventListener('click', function(){
-    const on = !document.body.classList.contains('hide-hanja');
-    document.body.classList.toggle('hide-hanja', on);
-    bh.classList.toggle('on', on);
-    bh.setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('btnHanja').addEventListener('click', function(){
+    setHideHanja(!document.body.classList.contains('hide-hanja'));
+    saveSession();
   });
 
   /* ---------- 퀴즈 ---------- */
-  const quiz = { scope: 'all', dir: 'w2m', qs: [], i: 0, correct: 0, wrong: [], answered: false, locked: false };
+  const quiz = { scope: 'all', dir: 'w2m', qs: [], i: 0, correct: 0, wrong: [], answered: false, chosen: null };
+
+  function saveQuiz(){
+    if (!quiz.qs.length || !quiz.qs[quiz.i]){ store.set(QUIZ_KEY, null); return; }
+    store.set(QUIZ_KEY, {
+      scope: quiz.scope,
+      dir: quiz.dir,
+      qs: quiz.qs.map(function(q){ return { id: q.item.id, dir: q.dir }; }),
+      i: quiz.i,
+      correct: quiz.correct,
+      wrong: quiz.wrong.slice(),
+      chosen: quiz.answered ? quiz.chosen : null
+    });
+  }
+  function restoreQuiz(){
+    const s = store.get(QUIZ_KEY, null);
+    if (!s || !s.qs || !s.qs.length) return false;
+    if (typeof s.i !== 'number' || s.i < 0 || s.i >= s.qs.length) return false;
+    for (let k = 0; k < s.qs.length; k++){ if (!BY_ID[s.qs[k].id]) return false; }
+    quiz.scope = s.scope === 'confused' ? 'confused' : 'all';
+    quiz.dir = (s.dir === 'm2w' || s.dir === 'mix') ? s.dir : 'w2m';
+    quiz.qs = s.qs.map(function(q){
+      const item = BY_ID[q.id];
+      const dir = q.dir === 'm2w' ? 'm2w' : 'w2m';
+      return { item: item, dir: dir, opts: makeOptions(item, dir, DATA) };
+    });
+    quiz.i = s.i;
+    quiz.correct = Number(s.correct) || 0;
+    quiz.wrong = Array.isArray(s.wrong) ? s.wrong.filter(function(id){ return !!BY_ID[id]; }) : [];
+    quiz.answered = false;
+    quiz.chosen = null;
+
+    const sc = document.querySelector('input[name="scope"][value="' + quiz.scope + '"]');
+    if (sc) sc.checked = true;
+    const dr = document.querySelector('input[name="dir"][value="' + quiz.dir + '"]');
+    if (dr) dr.checked = true;
+
+    $('quizStart').classList.add('hidden');
+    $('quizResult').classList.add('hidden');
+    $('quizPlay').classList.remove('hidden');
+    $('qTotal').textContent = String(quiz.qs.length);
+    renderQuestion();
+    if (typeof s.chosen === 'string'){
+      quiz.answered = true;
+      quiz.chosen = s.chosen;
+      saveQuiz();
+      paintAnswer();
+    }
+    return true;
+  }
 
   function makeOptions(item, dir, source){
     const key = dir === 'w2m' ? 'meaning' : 'word';
@@ -581,17 +690,19 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
       const dir = (quiz.dir === 'mix') ? (Math.random() < 0.5 ? 'w2m' : 'm2w') : quiz.dir;
       return { item: item, dir: dir, opts: makeOptions(item, dir, DATA) };
     });
-    quiz.i = 0; quiz.correct = 0; quiz.wrong = []; quiz.answered = false; quiz.locked = false;
+    quiz.i = 0; quiz.correct = 0; quiz.wrong = []; quiz.answered = false; quiz.chosen = null;
     $('quizStart').classList.add('hidden');
     $('quizResult').classList.add('hidden');
     $('quizPlay').classList.remove('hidden');
     $('qTotal').textContent = String(quiz.qs.length);
     renderQuestion();
+    saveQuiz();
   }
 
   function renderQuestion(){
     const q = quiz.qs[quiz.i];
     quiz.answered = false;
+    quiz.chosen = null;
     $('qNum').textContent = String(quiz.i + 1);
     $('qScore').textContent = '정답 ' + quiz.correct;
     $('qBarFill').style.width = ((quiz.i) / quiz.qs.length * 100) + '%';
@@ -609,7 +720,7 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
       const b = document.createElement('button');
       b.className = 'opt';
       b.innerHTML = '<span class="num">' + (idx + 1) + '</span><span>' + escapeHtml(text) + '</span>';
-      b.addEventListener('click', function(){ answer(idx, b); });
+      b.addEventListener('click', function(){ answer(idx); });
       box.appendChild(b);
     });
     $('qFeedback').classList.add('hidden');
@@ -623,32 +734,43 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
     });
   }
 
-  function answer(idx, btn){
+  function answer(idx){
     if (quiz.answered) return;
+    const q = quiz.qs[quiz.i];
     quiz.answered = true;
+    quiz.chosen = q.opts[idx];
+    const correctText = q.dir === 'w2m' ? q.item.meaning : q.item.word;
+    let wasNew = false;
+    if (quiz.chosen === correctText){
+      quiz.correct++;
+    } else {
+      quiz.wrong.push(q.item.id);
+      wasNew = !confused.has(q.item.id);
+      confused.add(q.item.id);
+      save();
+    }
+    paintAnswer(wasNew);
+    saveQuiz();
+  }
+
+  function paintAnswer(wasNew){
     const q = quiz.qs[quiz.i];
     const correctText = q.dir === 'w2m' ? q.item.meaning : q.item.word;
+    const isRight = quiz.chosen === correctText;
 
     const btns = Array.prototype.slice.call($('qOpts').children);
     btns.forEach(function(b, k){
       b.disabled = true;
       const txt = q.opts[k];
       if (txt === correctText) b.classList.add('correct');
-      else if (k === idx) b.classList.add('wrong');
+      else if (txt === quiz.chosen) b.classList.add('wrong');
       else b.classList.add('dim');
     });
 
-    const isRight = q.opts[idx] === correctText;
     const fb = $('qFeedback');
     let extra = '';
-    if (isRight){
-      quiz.correct++;
-    } else {
-      quiz.wrong.push(q.item.id);
-      const wasNew = !confused.has(q.item.id);
-      confused.add(q.item.id);
-      save();
-      extra = '<div class="auto">★ 헷갈려요에 담았어요' + (wasNew ? '' : ' (이미 담긴 카드)') + '</div>';
+    if (!isRight){
+      extra = '<div class="auto">★ 헷갈려요에 담았어요' + (wasNew === false ? ' (이미 담긴 카드)' : '') + '</div>';
     }
     fb.innerHTML =
       '<div class="res ' + (isRight ? 'ok' : 'no') + '">' + (isRight ? '정답이에요!' : '아쉬워요, 정답은 아래예요') + '</div>' +
@@ -665,11 +787,12 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
   function nextQuestion(){
     if (!quiz.answered) return;
     quiz.i++;
-    if (quiz.i >= quiz.qs.length) showResult();
-    else renderQuestion();
+    if (quiz.i >= quiz.qs.length){ showResult(); }
+    else { renderQuestion(); saveQuiz(); }
   }
 
   function showResult(){
+    store.set(QUIZ_KEY, null);   // 결과 화면 이후에는 새 퀴즈부터
     $('quizPlay').classList.add('hidden');
     const total = quiz.qs.length;
     $('rScore').innerHTML = quiz.correct + '<span> / ' + total + '</span>';
@@ -706,6 +829,15 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
     startQuiz(false);
   });
   $('btnNextQ').addEventListener('click', nextQuestion);
+  $('btnAbortQuiz').addEventListener('click', function(){
+    if (!window.confirm('지금 풀던 퀴즈를 그만두고 처음으로 돌아갈까요?')) return;
+    store.set(QUIZ_KEY, null);
+    quiz.qs = []; quiz.i = 0; quiz.correct = 0; quiz.wrong = [];
+    quiz.answered = false; quiz.chosen = null;
+    $('quizPlay').classList.add('hidden');
+    $('quizResult').classList.add('hidden');
+    $('quizStart').classList.remove('hidden');
+  });
   $('btnNewQuiz').addEventListener('click', function(){
     quiz.wrong = [];
     $('quizResult').classList.add('hidden');
@@ -812,16 +944,34 @@ const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 
 
   /* ---------- 초기화 ---------- */
   $('btnReset').addEventListener('click', function(){
-    if (!window.confirm('외웠어요·헷갈려요 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
+    if (!window.confirm('외웠어요·헷갈려요 기록과 보던 위치를 모두 지울까요? 되돌릴 수 없어요.')) return;
     learned.clear(); confused.clear(); save();
+    store.set(SESSION_KEY, null);
+    store.set(QUIZ_KEY, null);
+    quiz.qs = []; quiz.i = 0; quiz.correct = 0; quiz.wrong = [];
+    quiz.answered = false; quiz.chosen = null;
+    $('quizPlay').classList.add('hidden');
+    $('quizResult').classList.add('hidden');
+    $('quizStart').classList.remove('hidden');
+    cardFilter = '전체'; cf.value = '전체'; curId = null;
+    setHideHanja(false);
     renderCard(); renderList();
+    saveSession();
     toast('학습 기록을 초기화했어요');
   });
 
   /* ---------- 시작 ---------- */
+  setHideHanja(savedSession.hanja === true);
   updateProgress();
-  renderCard();
+  restoreQuiz();
   renderList();
+  const startView = ['card', 'quiz', 'list', 'info'].indexOf(savedSession.view) >= 0 ? savedSession.view : 'card';
+  go(startView, true);
+  saveSession();
+  window.addEventListener('pagehide', saveSession);
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden') saveSession();
+  });
 })();
 </script>
 </body>
