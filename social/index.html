@@ -159,6 +159,12 @@
   .qbar{height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin-bottom:14px;}
   .qbar i{display:block; height:100%; width:0; background:var(--teal); transition:width .3s;}
 
+  .qselect{position:relative; margin-bottom:2px;}
+  .qselect select{appearance:none; -webkit-appearance:none; width:100%; height:48px; padding:0 34px 0 12px;
+    border-radius:13px; border:1.5px solid var(--line); background:#fff; font-size:14px; font-weight:700; color:var(--text);}
+  .qselect::after{content:""; position:absolute; right:14px; top:19px; width:8px; height:8px;
+    border-right:2px solid #8b9aab; border-bottom:2px solid #8b9aab; transform:rotate(45deg); pointer-events:none;}
+
   .qcard{background:#fff; border:1px solid var(--line); border-radius:18px; padding:15px 14px 16px;
     box-shadow:0 6px 18px rgba(13,31,56,.07);}
   .qmeta{display:flex; align-items:center; gap:6px; margin-bottom:9px;}
@@ -166,6 +172,8 @@
   .qname .eq{font-size:15.5px; line-height:1.45;}
   .cloze{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:15px 13px;
     font-size:16px; line-height:2.1; color:var(--text); word-break:keep-all; overflow-wrap:break-word;}
+  .cloze .qline{display:block;}
+  .cloze .qline + .qline{margin-top:.55em;}
   .cloze .eq{font-size:16px; line-height:2.05;}
 
   .blank{display:inline-block; min-width:3.4em; margin:0 .06em; padding:.02em .42em; border-radius:9px;
@@ -212,6 +220,8 @@
     border-radius:99px; padding:2px 8px; flex:0 0 auto;}
   .wrow .wm{font-size:13px; color:#54677e; margin-top:6px; line-height:1.85; word-break:keep-all;}
   .wrow .wm .eq{font-size:13px; line-height:1.85;}
+  .wrow .wm .qline{display:block;}
+  .wrow .wm .qline + .qline{margin-top:.4em;}
   .wrow .wm mark{background:#fff3d6; color:#8a5b00; font-weight:800; border-radius:5px; padding:0 .18em;}
   .btnrow{display:flex; gap:9px; margin-top:14px;}
   .btnrow .go, .btnrow .alt{flex:1; height:52px; font-size:14.5px;}
@@ -348,7 +358,7 @@
       </div>
       <div class="fieldset">
         <div class="lab">문제 수</div>
-        <div class="radios">
+        <div class="radios three">
           <label class="radio"><input type="radio" name="qcount" value="10" checked><span>10문제</span></label>
           <label class="radio"><input type="radio" name="qcount" value="20"><span>20문제</span></label>
           <label class="radio"><input type="radio" name="qcount" value="0"><span>전체</span></label>
@@ -433,22 +443,23 @@
 </main>
 
 <nav class="tabs" id="tabs">
-  <button class="tab on" data-view="card">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="16" rx="2.5"/><path d="M7 9.5h6M7 13h4"/><path d="M20 7v12a2 2 0 0 1-2 2"/></svg>
-    <span>카드</span>
+  <button class="tab on" data-view="list">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>
+    <span>목록</span>
   </button>
   <button class="tab" data-view="quiz">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.4 2.4 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6"/><circle cx="12" cy="16.8" r="1"/></svg>
     <span>퀴즈</span>
   </button>
-  <button class="tab" data-view="list">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>
-    <span>목록</span>
+  <button class="tab" data-view="card">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="16" rx="2.5"/><path d="M7 9.5h6M7 13h4"/><path d="M20 7v12a2 2 0 0 1-2 2"/></svg>
+    <span>카드</span>
   </button>
   <button class="tab" data-view="info">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1"/></svg>
     <span>정보</span>
   </button>
+
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -483,10 +494,10 @@ const DATA = [{"unit":"통합적 관점과 행복","name":"시간적 관점","fo
   var MBR = '<span class="mbrk r"><svg viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true">' +
     '<path d="M1.7 1.3C6.8 9 6.8 31 1.7 38.7" fill="none" stroke="currentColor" stroke-width="1.5" ' +
     'vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span>';
-  function tex(src){
+  function tex(src, force){
     if (src === null || src === undefined) return '';
     var s = String(src), i = 0;
-    if (s.indexOf('\\') < 0){
+    if (!force && s.indexOf('\\') < 0){
       // 한글·영문 산문은 기울임 없이 그대로. ^{} _{} 로 위·아래첨자만 지원.
       var h = esc(s)
         .replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>')
@@ -828,7 +839,7 @@ const DATA = [{"unit":"통합적 관점과 행복","name":"시간적 관점","fo
   var quiz = { scope: Q_ALL, count: 10, qs: [], i: 0, opened: [], marks: [], stage: 'start' };
   var CLOZE = {};
 
-  /* '문장 안의 [[정답]]' 표기를 문장 조각과 빈칸으로 나눈다 */
+  /* '문장 안의 [[정답]]' 표기를 문장 조각과 빈칸으로 나눈다. '\n' 은 줄바꿈. */
   function parseCloze(item){
     if (CLOZE[item.id]) return CLOZE[item.id];
     var raw = String(item.q || item.formula || '');
@@ -843,41 +854,45 @@ const DATA = [{"unit":"통합적 관점과 행복","name":"시간적 관점","fo
       answers.push(raw.slice(k + 2, e));
       i = e + 2;
     }
-    var r = { parts: parts, answers: answers };
+    /* 조각 목록을 줄 단위로 다시 나눈다 */
+    var chunks = [];
+    parts.forEach(function(p){
+      if (p.t === 'b'){ chunks.push({ t: 'b', v: p.v, n: p.n }); return; }
+      var segs = p.v.split('\n');
+      for (var j = 0; j < segs.length; j++){
+        if (j) chunks.push({ t: 'n' });
+        if (segs[j]) chunks.push({ t: 'x', v: segs[j] });
+      }
+    });
+    var r = { chunks: chunks, answers: answers, math: raw.indexOf('\\') >= 0 };
     CLOZE[item.id] = r;
     return r;
   }
-  /* $...$ 는 수식으로, 나머지는 산문으로 렌더 */
-  function inlineHtml(s){
-    var out = '', i = 0;
-    while (i < s.length){
-      var k = s.indexOf('$', i);
-      if (k < 0){ out += esc(s.slice(i)); break; }
-      out += esc(s.slice(i, k));
-      var j = s.indexOf('$', k + 1);
-      if (j < 0){ out += esc(s.slice(k)); break; }
-      out += tex(s.slice(k + 1, j));
-      i = j + 1;
-    }
-    return out;
-  }
   function clozeHtml(item, opened){
-    var c = parseCloze(item), h = '';
-    for (var k = 0; k < c.parts.length; k++){
-      var p = c.parts[k];
-      if (p.t === 'x'){ h += inlineHtml(p.v); continue; }
+    var c = parseCloze(item), force = c.math, h = '';
+    var lines = c.chunks;
+    h += '<span class="qline">';
+    for (var k = 0; k < lines.length; k++){
+      var p = lines[k];
+      if (p.t === 'n'){ h += '</span><span class="qline">'; continue; }
+      if (p.t === 'x'){ h += tex(p.v, force); continue; }
       var on = opened[p.n] ? ' on' : '';
       h += '<span class="blank' + on + '" data-b="' + p.n + '">' +
-             '<span class="ph">?</span><span class="ans">' + inlineHtml(p.v) + '</span></span>';
+             '<span class="ph">?</span><span class="ans">' + tex(p.v, force) + '</span></span>';
     }
+    h += '</span>';
     return h;
   }
   function filledHtml(item){
-    var c = parseCloze(item), h = '';
-    for (var k = 0; k < c.parts.length; k++){
-      var p = c.parts[k];
-      h += (p.t === 'x') ? inlineHtml(p.v) : '<mark>' + inlineHtml(p.v) + '</mark>';
+    var c = parseCloze(item), force = c.math, h = '';
+    var lines = c.chunks;
+    h += '<span class="qline">';
+    for (var k = 0; k < lines.length; k++){
+      var p = lines[k];
+      if (p.t === 'n'){ h += '</span><span class="qline">'; continue; }
+      h += (p.t === 'x') ? tex(p.v, force) : '<mark>' + tex(p.v, force) + '</mark>';
     }
+    h += '</span>';
     return h;
   }
 
@@ -1255,7 +1270,7 @@ const DATA = [{"unit":"통합적 관점과 행복","name":"시간적 관점","fo
   buildScopeOptions();
   updateProgress();
   var startView = (savedSession.view === 'quiz' || savedSession.view === 'list' || savedSession.view === 'info' || savedSession.view === 'card')
-    ? savedSession.view : 'card';
+    ? savedSession.view : 'list';
   if (/[?&]v=quiz/.test(location.search)) startView = 'quiz';
   if (startView === 'quiz'){
     go('quiz');
