@@ -40,8 +40,9 @@
   .eq .mtx, .mtext{font-family:inherit; font-style:normal;}
   .eq .mrm{font-style:normal; font-family:var(--eq);}
   .eq .ts{display:inline-block; width:.34em;}
-  .eq .sp{font-size:.72em; vertical-align:.52em; margin-left:.03em; display:inline-block;}
-  .eq .sb{font-size:.7em; vertical-align:-.24em; margin-left:.03em; display:inline-block;}
+  .eq .sp{font-size:.72em; vertical-align:.52em; margin-left:.03em;}
+  .eq .sb{font-size:.72em; vertical-align:-.24em; margin-left:.03em;}
+  .eq .nw{white-space:nowrap;}
   .eq .sp .sb{vertical-align:-.1em;}
   .eq .grp{display:inline;}
   .eq .pr{font-size:.7em; vertical-align:.5em;}
@@ -473,6 +474,19 @@ const DATA = [{"id":1,"unit":"다항식","name":"지수법칙","formula":"a^m\\t
       if (/[A-Za-z]/.test(c)) return '<i>' + c + '</i>';
       return esc(c);
     }
+    function delim(){
+      var d = s[i];
+      if (d === undefined) return '';
+      if (d === '\\'){
+        i++;
+        var j2 = i;
+        while (j2 < s.length && /[A-Za-z]/.test(s[j2])) j2++;
+        var nm = s.slice(i, j2); i = j2;
+        return SYM[nm] || '';
+      }
+      i++;
+      return d === '.' ? '' : d;
+    }
     function cmd(){
       i++;                       // '\\'
       var j = i;
@@ -517,19 +531,26 @@ const DATA = [{"id":1,"unit":"다항식","name":"지수법칙","formula":"a^m\\t
         }
         case 'overline': return '<span class="ovl">' + arg() + '</span>';
         case 'abs': return '<span class="abs">' + arg() + '</span>';
-        case 'left': case 'right': {
-          var d = s[i];
-          if (d === undefined) return '';
-          if (d === '\\'){
-            i++;
-            var j2 = i;
-            while (j2 < s.length && /[A-Za-z]/.test(s[j2])) j2++;
-            var nm = s.slice(i, j2); i = j2;
-            return SYM[nm] ? esc(SYM[nm]) : '';
+        case 'left': {
+          // \left ... \right 는 한 덩어리로 묶어 줄바꿈되지 않게 한다
+          var open = delim();
+          var start = i, depth = 0, k3 = i, end = -1;
+          while (k3 < s.length){
+            var ch3 = s[k3];
+            if (ch3 === '{') depth++;
+            else if (ch3 === '}') depth--;
+            else if (depth === 0 && ch3 === '\\' && s.substr(k3, 6) === '\\right'){ end = k3; break; }
+            k3++;
           }
-          i++;
-          if (d === '.') return '';
-          return '<span class="brk">' + esc(d) + '</span>';
+          if (end < 0) return '<span class="brk">' + esc(open) + '</span>';
+          var inner3 = s.slice(start, end);
+          i = end + 6;
+          var close3 = delim();
+          return '<span class="nw">' + esc(open) + tex(inner3) + esc(close3) + '</span>';
+        }
+        case 'right': {
+          var d2 = delim();
+          return d2 ? '<span class="brk">' + esc(d2) + '</span>' : '';
         }
         default:
           if (!SYM[name]) return '';
