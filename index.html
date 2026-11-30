@@ -3,975 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#152340">
-<meta name="description" content="고등 국어·수능 빈출 사자성어 100개를 플래시카드와 퀴즈로 외우는 학습 앱">
+<meta name="theme-color" content="#0d1f38">
+<meta name="description" content="사자성어 100 · 공통수학1 공식 — 매일 조금씩 외우는 학습 앱">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="사자성어100">
-<title>사자성어 100 · 암기 카드</title>
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-title" content="공부 앱">
+<title>공부 앱 · 사자성어와 공통수학1</title>
+<link rel="icon" href="./math1/icon-192.png">
 <style>
   :root{
-    --navy:#152340; --navy2:#20335c; --indigo:#3d5bb0; --indigo-soft:#e9eefa;
-    --bg:#f3f5fa; --card:#ffffff; --line:#e3e7f1; --text:#1b2338; --muted:#6b7690;
-    --ok:#2f9e6b; --ok-soft:#e6f5ed; --star:#d9982b; --star-soft:#fdf3e0; --bad:#c8443f;
+    --navy:#0d1f38; --navy2:#15405c; --teal:#12767e; --teal-soft:#e6f3f4;
+    --gold:#c9a24a; --gold-soft:#fbf3e2;
+    --bg:#f1f6f8; --line:#dde8ee; --text:#16243a; --muted:#657689;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html{-webkit-text-size-adjust:100%;}
-  body{
-    margin:0; background:var(--bg); color:var(--text);
+  body{margin:0; background:var(--bg); color:var(--text);
     font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,system-ui,sans-serif;
-    font-size:16px; line-height:1.55; padding-bottom:calc(78px + env(safe-area-inset-bottom));
-    touch-action:manipulation;
-  }
-  button, input, select{font-family:inherit; font-size:inherit; color:inherit;}
-  button{cursor:pointer; border:none; background:none;}
+    font-size:16px; line-height:1.55; min-height:100vh;}
+  a{color:inherit; text-decoration:none;}
   .wrap{max-width:560px; margin:0 auto; padding:0 16px;}
 
-  /* header */
-  .top{position:sticky; top:0; z-index:20; background:linear-gradient(160deg,#152340,#22375f); color:#fff;
-       padding:calc(12px + env(safe-area-inset-top)) 0 12px; box-shadow:0 4px 18px rgba(21,35,64,.18);}
-  .brandrow{display:flex; align-items:baseline; gap:8px;}
-  .brand{font-size:19px; font-weight:800; letter-spacing:-.3px;}
-  .brand b{color:#9fbcff; font-weight:800;}
-  .brandsub{font-size:11.5px; color:#b9c6e6; letter-spacing:.2px;}
-  .progline{margin-top:9px; height:7px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden;}
-  .progline i{display:block; height:100%; width:0%; border-radius:99px;
-     background:linear-gradient(90deg,#8fb0ff,#e7d38a); transition:width .35s ease;}
-  .progtxt{display:flex; justify-content:space-between; margin-top:5px; font-size:11.5px; color:#c8d3ec;}
-  .progtxt b{color:#fff; font-weight:700;}
+  .top{background:linear-gradient(160deg,#0d1f38,#12506a); color:#fff;
+    padding:calc(28px + env(safe-area-inset-top)) 0 26px; box-shadow:0 4px 18px rgba(13,31,56,.2);}
+  .top h1{margin:0; font-size:23px; font-weight:800; letter-spacing:-.4px;}
+  .top h1 b{color:#7fe0d6;}
+  .top p{margin:6px 0 0; font-size:13px; color:#b6cfe0;}
 
-  /* views */
-  .view{padding-top:14px;}
-  .hidden{display:none !important;}
+  .list{padding:18px 0 8px; display:flex; flex-direction:column; gap:12px;}
+  .card{display:block; background:#fff; border:1px solid #e6eef4; border-radius:22px; padding:18px;
+    box-shadow:0 8px 22px rgba(13,31,56,.07); transition:transform .15s, box-shadow .15s;}
+  .card:active{transform:scale(.99); box-shadow:0 4px 14px rgba(13,31,56,.08);}
+  .crow{display:flex; align-items:center; gap:14px;}
+  .ico{flex:0 0 58px; width:58px; height:58px; border-radius:17px; display:flex; align-items:center; justify-content:center;
+    font-size:26px; font-weight:800; color:#fff;}
+  .ico.saja{background:linear-gradient(160deg,#1a2b4f,#2b4d86); font-family:"Noto Serif KR",serif;}
+  .ico.math{background:linear-gradient(160deg,#0d1f38,#125c74); font-family:"Cambria Math","Times New Roman",serif;}
+  .ico.math sup{font-size:.6em; vertical-align:.5em; color:#7fe0d6;}
+  .txt{flex:1; min-width:0;}
+  .txt .h{font-size:17px; font-weight:800; color:var(--navy); letter-spacing:-.2px;}
+  .txt .d{font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .arrow{flex:0 0 auto; color:#b8c6d2; font-size:20px; font-weight:700;}
 
-  /* card mode */
-  .cardbar{display:flex; align-items:center; gap:8px; margin-bottom:10px;}
-  .selectwrap{position:relative; flex:1;}
-  select{appearance:none; width:100%; height:44px; padding:0 34px 0 12px; border-radius:12px;
-    border:1px solid var(--line); background:#fff; font-size:14px; color:var(--text); font-weight:600;}
-  .selectwrap::after{content:""; position:absolute; right:13px; top:17px; width:8px; height:8px;
-    border-right:2px solid #8b95ac; border-bottom:2px solid #8b95ac; transform:rotate(45deg); pointer-events:none;}
-  .toggle{display:flex; align-items:center; gap:7px; height:44px; padding:0 12px; border-radius:12px;
-    border:1px solid var(--line); background:#fff; font-size:13px; color:#45506b; font-weight:600; white-space:nowrap;}
-  .toggle .knob{width:34px; height:20px; border-radius:99px; background:#d5dbe9; position:relative; transition:background .2s;}
-  .toggle .knob::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%;
-    background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:transform .2s;}
-  .toggle.on .knob{background:var(--indigo);}
-  .toggle.on .knob::after{transform:translateX(14px);}
+  .prog{margin-top:14px;}
+  .pbar{height:7px; border-radius:99px; background:#e9f0f4; overflow:hidden;}
+  .pbar i{display:block; height:100%; width:0; border-radius:99px; transition:width .5s ease;}
+  .pbar.saja i{background:linear-gradient(90deg,#3b5da8,#c9a24a);}
+  .pbar.math i{background:linear-gradient(90deg,#12767e,#7fe0d6);}
+  .ptxt{display:flex; justify-content:space-between; margin-top:6px; font-size:12px; color:#6d7f92;}
+  .ptxt b{color:var(--navy); font-weight:800;}
+  .ptxt .star{color:#a8752a; font-weight:800;}
 
-  .card{perspective:1400px; height:min(60vh,430px); min-height:330px; margin:4px 0 12px;}
-  .card-in{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.4,.1,.2,1);}
-  .card.flipped .card-in{transform:rotateY(180deg);}
-  .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
-    background:var(--card); border-radius:24px; box-shadow:0 10px 30px rgba(21,35,64,.12), 0 1px 0 rgba(255,255,255,.7) inset;
-    padding:22px 20px; display:flex; flex-direction:column; overflow-y:auto; border:1px solid #edf0f7;}
-  .face.back{transform:rotateY(180deg); justify-content:center;}
-  @supports (justify-content: safe center){ .face.back{justify-content: safe center;} }
-  .front{align-items:center; justify-content:center; text-align:center;}
-  .catwrap{position:absolute; top:16px; left:0; right:0; display:flex; justify-content:center;}
-  .chip{display:inline-block; font-size:11.5px; font-weight:700; color:#3f5da8; background:var(--indigo-soft);
-    padding:4px 10px; border-radius:99px; letter-spacing:.2px;}
-  .word{font-size:clamp(32px,10vw,44px); font-weight:800; letter-spacing:1px; color:var(--navy); line-height:1.2;}
-  .h-hanja{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; font-size:clamp(27px,8.4vw,36px);
-    font-weight:600; color:#4a5a86; letter-spacing:7px; margin-top:12px; transition:opacity .2s;}
-  body.hide-hanja .h-hanja{opacity:0;}
-  .taphint{position:absolute; bottom:16px; left:0; right:0; text-align:center; font-size:12px; color:#9aa4bb;}
-  .taphint .dot{display:inline-block; width:4px; height:4px; border-radius:50%; background:#c3cade; margin:0 3px 2px;}
-
-  .backtop{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
-  .backword{font-size:18px; font-weight:800; color:var(--navy);}
-  .backhanja{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; font-size:15px; color:#4a5a86; letter-spacing:2px;}
-  .chars{background:#f6f8fd; border:1px solid #e7ecf8; border-radius:14px; padding:12px 13px; font-size:14px;
-    color:#3f4c6b; line-height:1.7; margin:10px 0 12px;
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 8px;}
-  .chars .tok{display:block; white-space:nowrap;}
-  .chars b{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; font-size:16px; color:var(--navy); margin-right:2px;}
-  .seclabel{font-size:11.5px; font-weight:800; color:#8d97ad; letter-spacing:.6px; margin-bottom:3px;}
-  .meaning{font-size:17px; font-weight:700; color:#1f2a45; line-height:1.5;}
-  .example{margin-top:12px; padding-left:12px; border-left:3px solid #dfe5f4; font-size:14px; color:#55617e; line-height:1.6;}
-
-  .markrow{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
-  .mark{height:56px; border-radius:16px; border:1px solid var(--line); background:#fff; font-size:15px; font-weight:800;
-    color:#4a5570; display:flex; align-items:center; justify-content:center; gap:7px; transition:all .15s;}
-  .mark:active{transform:scale(.98);}
-  .mark .ico{font-size:17px;}
-  .mark.learn.on{background:var(--ok-soft); border-color:#a6dcc3; color:#1f7a51;}
-  .mark.conf.on{background:var(--star-soft); border-color:#eccf99; color:#a06c12;}
-  .navrow{display:flex; align-items:center; gap:10px;}
-  .navbtn{flex:1; height:54px; border-radius:16px; background:var(--navy); color:#fff; font-size:16px; font-weight:800;
-    display:flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 6px 16px rgba(21,35,64,.18);}
-  .navbtn:active{transform:translateY(1px);}
-  .navbtn.ghost{background:#fff; color:var(--navy); border:1px solid #dbe1ef; box-shadow:none;}
-  .counter{min-width:78px; text-align:center; font-size:13px; font-weight:800; color:#5a6580;}
-  .counter small{display:block; font-size:10.5px; font-weight:600; color:#98a2b8;}
-
-  /* quiz */
-  .panel{background:#fff; border:1px solid #eaeef7; border-radius:20px; padding:18px 16px; box-shadow:0 6px 20px rgba(21,35,64,.06);}
-  .panel h2{margin:0 0 4px; font-size:17px; color:var(--navy);}
-  .panel p.sub{margin:0 0 16px; font-size:13px; color:var(--muted);}
-  .fieldset{margin-bottom:16px;}
-  .fieldset .lab{font-size:12px; font-weight:800; color:#8d97ad; letter-spacing:.5px; margin-bottom:7px;}
-  .radios{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-  .radios.three{grid-template-columns:1fr 1fr 1fr;}
-  .radio{position:relative;}
-  .radio input{position:absolute; opacity:0; width:0; height:0;}
-  .radio span{display:flex; align-items:center; justify-content:center; min-height:48px; padding:6px 8px; border-radius:13px;
-    border:1.5px solid var(--line); background:#fff; font-size:13.5px; font-weight:700; color:#4d5874; text-align:center;}
-  .radio input:checked + span{border-color:var(--indigo); background:var(--indigo-soft); color:#2c478f;}
-  .radio input:disabled + span{opacity:.45;}
-  .go{width:100%; height:56px; border-radius:16px; background:linear-gradient(135deg,#2ddc63 0%,#1f9d55 100%);
-    background:linear-gradient(135deg,#33559f,#1b3060); color:#fff; font-size:16.5px; font-weight:800;
-    box-shadow:0 8px 18px rgba(27,48,96,.22);}
-  .go:active{transform:translateY(1px);}
-
-  .qhead{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
-  .qstep{font-size:12.5px; font-weight:800; color:#7d88a2;}
-  .qstep b{color:var(--indigo); }
-  .qbar{height:6px; background:#e6eaf4; border-radius:99px; overflow:hidden; margin-bottom:16px;}
-  .qbar i{display:block; height:100%; width:0; background:var(--indigo); transition:width .3s;}
-  .qverb{font-size:12px; font-weight:800; color:#8d97ad; letter-spacing:.5px; margin-bottom:6px;}
-  .qtext{font-size:24px; font-weight:800; color:var(--navy); line-height:1.35; margin-bottom:4px; word-break:keep-all;}
-  .qtext.hanja{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; letter-spacing:3px; font-size:20px; color:#4a5a86; margin-top:8px;}
-  .qtext.meaning{font-size:17.5px; font-weight:700;}
-  .opts{display:flex; flex-direction:column; gap:9px; margin-top:16px;}
-  .opt{width:100%; min-height:56px; text-align:left; padding:12px 14px; border-radius:14px; border:1.5px solid var(--line);
-    background:#fff; font-size:14.5px; font-weight:600; color:#2a3450; line-height:1.45; display:flex; gap:10px; align-items:flex-start;}
-  .opt .num{flex:0 0 22px; height:22px; border-radius:50%; background:#eef1f9; color:#6d79a0; font-size:12px; font-weight:800;
-    display:flex; align-items:center; justify-content:center; margin-top:1px;}
-  .opt.correct{border-color:#79c9a2; background:var(--ok-soft); color:#1c6d49;}
-  .opt.correct .num{background:#bfe8d4; color:#1c6d49;}
-  .opt.wrong{border-color:#e2a09d; background:#fdeeec; color:#a63a35;}
-  .opt.wrong .num{background:#f5c9c5; color:#a63a35;}
-  .opt:disabled{opacity:1;}
-  .opt.dim{opacity:.5;}
-  .feedback{margin-top:14px; border-radius:16px; padding:14px; background:#f7f9fd; border:1px solid #e7ecf8;}
-  .feedback .res{font-size:15px; font-weight:800; margin-bottom:6px;}
-  .feedback .res.ok{color:#1f7a51;}
-  .feedback .res.no{color:#b0403a;}
-  .feedback .fw{font-size:15px; font-weight:800; color:var(--navy);}
-  .feedback .fh{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; color:#4a5a86; font-size:13.5px; letter-spacing:2px;}
-  .feedback .fc{font-size:12.5px; color:#5d6884; margin-top:6px; line-height:1.6;}
-  .feedback .fm{font-size:13.5px; color:#2a3450; margin-top:4px;}
-  .feedback .auto{display:inline-block; margin-top:8px; font-size:11.5px; font-weight:800; color:#a06c12; background:var(--star-soft);
-    border-radius:99px; padding:3px 10px;}
-  .nextbtn{width:100%; height:56px; margin-top:12px; border-radius:16px; background:var(--navy); color:#fff; font-weight:800; font-size:16px;}
-  .qabort{display:block; width:100%; margin-top:10px; padding:8px; font-size:12.5px; font-weight:700; color:#98a2b8;}
-
-  .score{text-align:center; padding:10px 0 4px;}
-  .score .big{font-size:52px; font-weight:800; color:var(--navy); line-height:1;}
-  .score .big span{font-size:20px; color:#8b96ae; font-weight:700;}
-  .score .msg{font-size:15px; font-weight:700; color:#45506b; margin-top:8px;}
-  .wrongs{margin-top:14px; display:flex; flex-direction:column; gap:8px; max-height:44vh; overflow:auto;}
-  .wrow{border:1px solid var(--line); border-radius:13px; padding:10px 12px; background:#fff;}
-  .wrow .wt{font-size:14.5px; font-weight:800; color:var(--navy);}
-  .wrow .wt em{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; font-style:normal; font-size:12.5px; color:#6d7a9c; letter-spacing:1.5px; margin-left:6px;}
-  .wrow .wm{font-size:12.5px; color:#5d6884; margin-top:2px;}
-  .btnrow{display:flex; gap:9px; margin-top:14px;}
-  .btnrow .go, .btnrow .alt{flex:1; height:52px; font-size:14.5px;}
-  .alt{border-radius:16px; background:#fff; border:1.5px solid #d7deee; color:var(--navy); font-weight:800;}
-
-  /* list */
-  .searchbar{position:relative; margin-bottom:10px;}
-  .searchbar input{width:100%; height:50px; border-radius:14px; border:1px solid var(--line); background:#fff;
-    padding:0 42px 0 14px; font-size:15px; outline:none;}
-  .searchbar input:focus{border-color:#a9b8e2; box-shadow:0 0 0 3px rgba(61,91,176,.12);}
-  .searchbar .mag{position:absolute; right:14px; top:14px; color:#98a2b8; font-size:17px;}
-  .chips{display:flex; gap:7px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px; scrollbar-width:none;}
-  .chips::-webkit-scrollbar{display:none;}
-  .fchip{flex:0 0 auto; height:36px; padding:0 13px; border-radius:99px; border:1px solid var(--line); background:#fff;
-    font-size:13px; font-weight:700; color:#4f5a76;}
-  .fchip.on{background:var(--navy); border-color:var(--navy); color:#fff;}
-  .fchip.star.on{background:var(--star); border-color:var(--star); color:#fff;}
-  .fchip.chk.on{background:var(--ok); border-color:var(--ok); color:#fff;}
-  .listinfo{display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:#8b96ae; margin:2px 2px 8px;}
-  .listinfo b{color:var(--navy); font-size:13px;}
-  .items{display:flex; flex-direction:column; gap:8px;}
-  .item{background:#fff; border:1px solid #eaedf6; border-radius:15px; padding:12px 13px;}
-  .item .head{display:flex; align-items:center; gap:8px;}
-  .item .w{font-size:16.5px; font-weight:800; color:var(--navy);}
-  .item .h{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; font-size:12.5px; color:#6d7a9c; letter-spacing:1.5px;}
-  .item .m{flex:1; font-size:12.5px; color:#67718b; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .item .acts{display:flex; gap:2px;}
-  .mini{width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center;
-    font-size:16px; color:#b3bccd; background:#f7f9fd;}
-  .mini.chk.on{color:#1f7a51; background:var(--ok-soft);}
-  .mini.star.on{color:#a06c12; background:var(--star-soft);}
-  .item .detail{display:none; margin-top:10px; border-top:1px dashed #e6eaf4; padding-top:10px;}
-  .item.open .detail{display:block;}
-  .item .detail .chars2{font-size:13px; color:#3f4c6b; line-height:1.9;}
-  .item .detail .chars2 .tok{display:inline-block; white-space:nowrap; margin:0 7px 2px 0;}
-  .item .detail .chars2 b{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; color:var(--navy); margin-right:2px;}
-  .item .detail .ex{font-size:13px; color:#5d6884; margin-top:6px; padding-left:10px; border-left:3px solid #dfe5f4;}
-  .empty{text-align:center; color:#98a2b8; font-size:14px; padding:36px 0;}
-
-  /* info */
-  .info h3{margin:0 0 6px; font-size:15px; color:var(--navy);}
-  .info p, .info li{font-size:13.5px; color:#4d5874; line-height:1.7; margin:0 0 8px;}
-  .info ol{padding-left:18px; margin:0 0 12px;}
-  .info .box{background:#fff; border:1px solid #eaedf6; border-radius:16px; padding:14px 15px; margin-bottom:10px;}
-  .reset{width:100%; height:52px; border-radius:14px; border:1.5px solid #eccfcd; background:#fff; color:#b0403a; font-weight:800; font-size:14.5px;}
-  .tiny{font-size:11.5px; color:#9aa4bb; text-align:center; margin:14px 0 6px; line-height:1.7;}
-
-  /* tabs */
-  .tabs{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
-    border-top:1px solid #e4e8f2; display:flex; padding:6px 6px calc(6px + env(safe-area-inset-bottom)); max-width:560px; margin:0 auto;}
-  .tab{flex:1; height:56px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-    font-size:11px; font-weight:700; color:#8b96ae;}
-  .tab .ic{display:block; width:23px; height:23px;}
-  .tab.on{color:var(--navy); background:#eef1fa;}
-  .tab.on .ic{stroke:var(--indigo);}
-
-  /* toast */
-  #toast{position:fixed; left:50%; bottom:calc(90px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(12px);
-    background:rgba(21,35,64,.94); color:#fff; font-size:13.5px; font-weight:700; padding:11px 16px; border-radius:99px;
-    opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:50; max-width:86vw; text-align:center;}
-  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
-
-  @media (max-height:640px){ .card{height:52vh; min-height:280px;} }
-  @media (prefers-reduced-motion:reduce){ .card-in{transition:none;} }
+  .note{background:#fff; border:1px solid #e6eef4; border-radius:16px; padding:14px 15px; margin:6px 0 0;}
+  .note h2{margin:0 0 6px; font-size:13.5px; color:var(--navy);}
+  .note p{margin:0; font-size:12.5px; color:#54677e; line-height:1.7;}
+  .foot{text-align:center; font-size:11.5px; color:#93a2b1; margin:18px 0 28px; line-height:1.7;}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brandrow">
-      <div class="brand">사자성어 <b>100</b></div>
-      <div class="brandsub">고등 국어 · 수능 빈출</div>
-    </div>
-    <div class="progline"><i id="progBar"></i></div>
-    <div class="progtxt"><span id="progTxt">외웠어요 <b>0</b> / 100</span><span id="confTxt">★ 헷갈려요 <b>0</b></span></div>
+    <h1>공부 <b>앱</b></h1>
+    <p>사자성어 100 · 공통수학1 공식 — 고르고 바로 외워요</p>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- 카드 -->
-  <section id="view-card" class="view">
-    <div class="cardbar">
-      <div class="selectwrap">
-        <select id="cardFilter" aria-label="카테고리 선택"></select>
-      </div>
-      <button class="toggle" id="btnHanja" aria-pressed="false"><span class="knob"></span>한자 가리기</button>
-    </div>
-
-    <div class="card" id="card">
-      <div class="card-in">
-        <div class="face front">
-          <div class="catwrap"><span class="chip" id="cardCat">상황·위기</span></div>
-          <div class="word" id="cardWord">각주구검</div>
-          <div class="h-hanja" id="cardHanja">刻舟求劍</div>
-          <div class="taphint">카드를 탭하면 뜻이 나와요<span class="dot"></span></div>
+  <div class="list">
+    <a class="card" href="./saja/">
+      <div class="crow">
+        <div class="ico saja">四</div>
+        <div class="txt">
+          <div class="h">사자성어 100</div>
+          <div class="d">고등 국어 · 수능 빈출 · 플래시카드와 퀴즈</div>
         </div>
-        <div class="face back">
-          <div class="backtop">
-            <span class="backword" id="backWord">각주구검</span>
-            <span class="backhanja" id="backHanja">刻舟求劍</span>
-          </div>
-          <div class="chars" id="cardChars"></div>
-          <div class="seclabel">뜻</div>
-          <div class="meaning" id="cardMeaning"></div>
-          <div class="seclabel" style="margin-top:14px">예문</div>
-          <div class="example" id="cardExample"></div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="prog">
+        <div class="pbar saja"><i id="sajaBar"></i></div>
+        <div class="ptxt">
+          <span>외웠어요 <b id="sajaLearned">–</b> / 100</span>
+          <span class="star">★ <b id="sajaConfused">–</b></span>
         </div>
       </div>
-    </div>
+    </a>
 
-    <div class="markrow">
-      <button class="mark conf" id="btnConfused"><span class="ico">★</span> 헷갈려요</button>
-      <button class="mark learn" id="btnLearned"><span class="ico">✓</span> 외웠어요</button>
-    </div>
-    <div class="navrow">
-      <button class="navbtn ghost" id="btnPrev">← 이전</button>
-      <div class="counter" id="cardPos">1 / 100<small>탭해서 뒤집기</small></div>
-      <button class="navbtn" id="btnNext">다음 →</button>
-    </div>
-  </section>
-
-  <!-- 퀴즈 -->
-  <section id="view-quiz" class="view hidden">
-    <div id="quizStart" class="panel">
-      <h2>10문제 퀴즈</h2>
-      <p class="sub">4지선다로 실력을 확인해 보세요. 틀린 문제는 자동으로 ★에 담겨요.</p>
-      <div class="fieldset">
-        <div class="lab">문제 범위</div>
-        <div class="radios">
-          <label class="radio"><input type="radio" name="scope" value="all" checked><span>전체 100개</span></label>
-          <label class="radio"><input type="radio" name="scope" value="confused" id="scopeConf"><span>★ 헷갈려요 <b id="confCount">0</b></span></label>
+    <a class="card" href="./math1/">
+      <div class="crow">
+        <div class="ico math">x<sup>2</sup></div>
+        <div class="txt">
+          <div class="h">공통수학1 공식</div>
+          <div class="d">2022 개정 · 예비고1 · 공식 65개</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="prog">
+        <div class="pbar math"><i id="mathBar"></i></div>
+        <div class="ptxt">
+          <span>외웠어요 <b id="mathLearned">–</b> / 65</span>
+          <span class="star">★ <b id="mathConfused">–</b></span>
         </div>
       </div>
-      <div class="fieldset">
-        <div class="lab">문제 방향</div>
-        <div class="radios three">
-          <label class="radio"><input type="radio" name="dir" value="w2m" checked><span>사자성어→뜻</span></label>
-          <label class="radio"><input type="radio" name="dir" value="m2w"><span>뜻→사자성어</span></label>
-          <label class="radio"><input type="radio" name="dir" value="mix"><span>섞어서</span></label>
-        </div>
-      </div>
-      <button class="go" id="btnStartQuiz">퀴즈 시작</button>
-    </div>
+    </a>
 
-    <div id="quizPlay" class="panel hidden">
-      <div class="qhead"><div class="qstep">문제 <b id="qNum">1</b> / <span id="qTotal">10</span></div><div class="qstep" id="qScore">정답 0</div></div>
-      <div class="qbar"><i id="qBarFill"></i></div>
-      <div class="qverb" id="qVerb">이 사자성어의 뜻은?</div>
-      <div class="qtext" id="qText">각주구검</div>
-      <div class="qtext hanja" id="qHanja">刻舟求劍</div>
-      <div class="opts" id="qOpts"></div>
-      <div class="feedback hidden" id="qFeedback"></div>
-      <button class="nextbtn hidden" id="btnNextQ">다음 문제 →</button>
-      <button class="qabort" id="btnAbortQuiz">퀴즈 그만두고 처음으로</button>
+    <div class="note">
+      <h2>이어서 하기</h2>
+      <p>진도는 이 기기의 브라우저에 저장돼요. 앱을 닫아도 외웠어요 · ★ 표시와 보던 자리가 그대로 남습니다.</p>
     </div>
-
-    <div id="quizResult" class="panel hidden">
-      <div class="score">
-        <div class="big" id="rScore">0<span> / 10</span></div>
-        <div class="msg" id="rMsg"></div>
-      </div>
-      <div class="wrongs" id="rWrongs"></div>
-      <div class="btnrow">
-        <button class="alt" id="btnRetryWrong">틀린 것만 다시</button>
-        <button class="go" id="btnNewQuiz">새 퀴즈</button>
-      </div>
+    <div class="note">
+      <h2>홈 화면에 추가</h2>
+      <p>삼성 인터넷은 오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b>, 크롬은 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요.</p>
     </div>
-  </section>
-
-  <!-- 목록 -->
-  <section id="view-list" class="view hidden">
-    <div class="searchbar">
-      <input id="search" type="search" inputmode="search" enterkeyhint="search" placeholder="한글·뜻·한자로 검색" autocomplete="off">
-      <span class="mag">⌕</span>
-    </div>
-    <div class="chips" id="catChips"></div>
-    <div class="chips">
-      <button class="fchip" data-mode="all">전체</button>
-      <button class="fchip star" data-mode="confused">★ 헷갈려요</button>
-      <button class="fchip chk" data-mode="learned">✓ 외웠어요</button>
-    </div>
-    <div class="listinfo"><span>총 <b id="listCount">100</b>개</span><span id="listRate">진도 0%</span></div>
-    <div class="items" id="items"></div>
-  </section>
-
-  <!-- 정보 -->
-  <section id="view-info" class="view hidden info">
-    <div class="box">
-      <h3>홈 화면에 추가하기</h3>
-      <ol>
-        <li>삼성 인터넷 오른쪽 아래 <b>≡</b> 메뉴를 누릅니다.</li>
-        <li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 선택합니다.</li>
-        <li>홈 화면의 <b>사자성어100</b> 아이콘으로 바로 열 수 있어요.</li>
-      </ol>
-      <p style="margin:0;color:#8b96ae;font-size:12px">크롬은 오른쪽 위 ⋮ → '홈 화면에 추가'를 누르면 됩니다.</p>
-    </div>
-    <div class="box">
-      <h3>학습 기록</h3>
-      <p>✓ 외웠어요와 ★ 헷갈려요 표시는 이 기기의 브라우저에 자동 저장됩니다. 앱을 닫아도 그대로 남아요.</p>
-      <p>보던 카드 위치·주제·한자 가리기 설정과 풀던 퀴즈도 함께 저장돼서, 다시 열면 그 자리부터 이어져요.</p>
-      <p style="margin-bottom:12px">외웠어요 <b id="infoLearned">0</b>개 · 헷갈려요 <b id="infoConfused">0</b>개</p>
-      <button class="reset" id="btnReset">학습 기록 초기화</button>
-    </div>
-    <div class="box">
-      <h3>수록 내용</h3>
-      <p>고등 국어 내신·모의고사·수능 지문과 선지에 자주 나오는 사자성어 100개를 상황·위기, 태도·교훈, 인간관계·처세, 노력·성취, 비판·풍자로 나눠 담았습니다.</p>
-      <p style="margin:0">한자·음훈은 표준국어대사전 표기를 기준으로 정리했습니다.</p>
-    </div>
-    <p class="tiny">사자성어 100 · 학습용 웹앱 v1.1<br>만든 날 2026년 11월 30일</p>
-  </section>
+  </div>
+  <p class="foot">공부 앱 · 사자성어 100 / 공통수학1 공식<br>만든 날 2026년 12월 1일</p>
 </main>
 
-<nav class="tabs" id="tabs">
-  <button class="tab on" data-view="card">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="16" rx="2.5"/><path d="M7 9.5h6M7 13h4"/><path d="M20 7v12a2 2 0 0 1-2 2"/></svg>
-    <span>카드</span>
-  </button>
-  <button class="tab" data-view="quiz">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.4 2.4 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6"/><circle cx="12" cy="16.8" r="1"/></svg>
-    <span>퀴즈</span>
-  </button>
-  <button class="tab" data-view="list">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>
-    <span>목록</span>
-  </button>
-  <button class="tab" data-view="info">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1"/></svg>
-    <span>정보</span>
-  </button>
-</nav>
-
-<div id="toast" role="status" aria-live="polite"></div>
-
-<script>
-const DATA = [{"id":1,"word":"각주구검","hanja":"刻舟求劍","chars":"刻 새길 각 · 舟 배 주 · 求 구할 구 · 劍 칼 검","meaning":"상황이 바뀐 줄 모르고 옛 방식만 고집함","example":"지문 속 인물은 달라진 시장 상황을 외면한 채 각주구검하는 태도를 보였다.","category":"상황·위기"},{"id":2,"word":"사면초가","hanja":"四面楚歌","chars":"四 넉 사 · 面 낯 면 · 楚 초나라 초 · 歌 노래 가","meaning":"사방이 적에게 둘러싸여 고립무원인 처지","example":"팀장 교체설까지 나돌자 그는 사면초가에 몰린 심정이었다.","category":"상황·위기"},{"id":3,"word":"진퇴양난","hanja":"進退兩難","chars":"進 나아갈 진 · 退 물러날 퇴 · 兩 두 량 · 難 어려울 난","meaning":"나아가기도 물러서기도 어려운 막막한 처지","example":"약속을 어기면 친구가, 지키면 부모님이 화를 내니 진퇴양난이었다.","category":"상황·위기"},{"id":4,"word":"궁여지책","hanja":"窮餘之策","chars":"窮 다할 궁 · 餘 남을 여 · 之 갈 지 · 策 꾀 책","meaning":"궁한 끝에 짜낸 임시변통의 대책","example":"발표 자료가 날아가자 사진만으로 궁여지책 발표를 이어 갔다.","category":"상황·위기"},{"id":5,"word":"백척간두","hanja":"百尺竿頭","chars":"百 일백 백 · 尺 자 척 · 竿 장대 간 · 頭 머리 두","meaning":"백 자 높은 장대 끝처럼 몹시 위태로운 지경","example":"회사가 부도를 앞두고 백척간두에 선 상황이었다.","category":"상황·위기"},{"id":6,"word":"풍전등화","hanja":"風前燈火","chars":"風 바람 풍 · 前 앞 전 · 燈 등 등 · 火 불 화","meaning":"바람 앞의 등불처럼 위태로운 상황","example":"지원금이 끊기면 동아리 존속이 풍전등화라며 대책을 세웠다.","category":"상황·위기"},{"id":7,"word":"위기일발","hanja":"危機一髮","chars":"危 위태할 위 · 機 틀 기 · 一 한 일 · 髮 터럭 발","meaning":"위기가 코앞에 닥친 아슬아슬한 순간","example":"계단에서 미끄러질 뻔한 위기일발의 순간에 손잡이를 잡았다.","category":"상황·위기"},{"id":8,"word":"설상가상","hanja":"雪上加霜","chars":"雪 눈 설 · 上 위 상 · 加 더할 가 · 霜 서리 상","meaning":"어려운 일에 또 어려운 일이 겹침","example":"지각한 데다 우산까지 두고 와서 설상가상이었다.","category":"상황·위기"},{"id":9,"word":"전화위복","hanja":"轉禍爲福","chars":"轉 구를 전 · 禍 재앙 화 · 爲 될 위 · 福 복 복","meaning":"재앙이 오히려 복이 됨","example":"입원한 덕에 오랜 병을 찾아낸 것은 전화위복이었다.","category":"상황·위기"},{"id":10,"word":"내우외환","hanja":"內憂外患","chars":"內 안 내 · 憂 근심 우 · 外 바깥 외 · 患 근심 환","meaning":"안으로는 걱정, 밖으로는 침해가 겹친 어려움","example":"내우외환에 시달리던 왕조는 결국 개혁을 단행했다.","category":"상황·위기"},{"id":11,"word":"자중지란","hanja":"自中之亂","chars":"自 스스로 자 · 中 가운데 중 · 之 갈 지 · 亂 어지러울 란","meaning":"같은 편끼리 일으키는 내부 분란","example":"선수들끼리 자중지란을 일으킨 탓에 경기 내내 흐름을 놓쳤다.","category":"상황·위기"},{"id":12,"word":"일촉즉발","hanja":"一觸卽發","chars":"一 한 일 · 觸 닿을 촉 · 卽 곧 즉 · 發 필 발","meaning":"조금만 닿아도 터질 듯한 긴박한 상태","example":"양 팀의 신경전이 일촉즉발의 분위기로 번졌다.","category":"상황·위기"},{"id":13,"word":"동상이몽","hanja":"同床異夢","chars":"同 한가지 동 · 床 상 상 · 異 다를 이 · 夢 꿈 몽","meaning":"겉으로는 함께하면서 속마음은 다름","example":"두 사람은 같은 조에 있지만 동상이몽으로 서로 다른 목표를 가졌다.","category":"상황·위기"},{"id":14,"word":"막상막하","hanja":"莫上莫下","chars":"莫 없을 막 · 上 위 상 · 莫 없을 막 · 下 아래 하","meaning":"서로 실력이 비슷해 우열을 가리기 어려움","example":"결승에서 만난 두 선수는 막상막하의 승부를 보였다.","category":"상황·위기"},{"id":15,"word":"새옹지마","hanja":"塞翁之馬","chars":"塞 변방 새 · 翁 늙은이 옹 · 之 갈 지 · 馬 말 마","meaning":"화와 복은 어디서 오는지 알 수 없음","example":"떨어진 시험 결과가 새옹지마처럼 다른 길을 열어 주기도 한다.","category":"상황·위기"},{"id":16,"word":"어부지리","hanja":"漁夫之利","chars":"漁 고기잡을 어 · 夫 사내 부 · 之 갈 지 · 利 이로울 리","meaning":"둘이 다투는 사이 제삼자가 이득을 봄","example":"두 친구가 다투는 사이 어부지리로 옆자리까지 차지했다.","category":"상황·위기"},{"id":17,"word":"오십보백보","hanja":"五十步百步","chars":"五 다섯 오 · 十 열 십 · 步 걸음 보 · 百 일백 백 · 步 걸음 보","meaning":"정도에는 차이가 있어도 본질적으로는 같음","example":"숙제를 하루 미룬 것과 사흘 미룬 것이 오십보백보일 수 있다.","category":"상황·위기"},{"id":18,"word":"반신반의","hanja":"半信半疑","chars":"半 반 반 · 信 믿을 신 · 半 반 반 · 疑 의심할 의","meaning":"반쯤은 믿고 반쯤은 의심함","example":"친구의 장담에 반신반의하며 직접 확인해 봤다.","category":"상황·위기"},{"id":19,"word":"조족지혈","hanja":"鳥足之血","chars":"鳥 새 조 · 足 발 족 · 之 갈 지 · 血 피 혈","meaning":"새 발의 피처럼 아주 적은 분량","example":"아르바이트비는 학원비에 비하면 조족지혈이었다.","category":"상황·위기"},{"id":20,"word":"오리무중","hanja":"五里霧中","chars":"五 다섯 오 · 里 마을 리 · 霧 안개 무 · 中 가운데 중","meaning":"사방이 안개에 덮여 앞일을 알 수 없음","example":"사건의 정황이 오리무중이라 추측만 무성했다.","category":"상황·위기"},{"id":21,"word":"과유불급","hanja":"過猶不及","chars":"過 지날 과 · 猶 오히려 유 · 不 아닌 불 · 及 미칠 급","meaning":"지나침은 모자람과 다름없이 좋지 않음","example":"아침마다 운동을 과하게 했더니 탈이 났으니 과유불급이다.","category":"태도·교훈"},{"id":22,"word":"교언영색","hanja":"巧言令色","chars":"巧 공교할 교 · 言 말씀 언 · 令 아름다울 령 · 色 빛 색","meaning":"남의 마음을 사려고 꾸민 말과 얼굴","example":"면접에서 교언영색을 늘어놓은 지원자는 신뢰를 얻지 못했다.","category":"태도·교훈"},{"id":23,"word":"어불성설","hanja":"語不成說","chars":"語 말씀 어 · 不 아닌 불 · 成 이룰 성 · 說 말씀 설","meaning":"말이 전혀 이치에 맞지 않음","example":"노력 없이 성적이 오른다는 것은 어불성설이다.","category":"태도·교훈"},{"id":24,"word":"자업자득","hanja":"自業自得","chars":"自 스스로 자 · 業 업 업 · 自 스스로 자 · 得 얻을 득","meaning":"자기가 저지른 일의 결과를 자기가 받음","example":"숙제를 미룬 결과가 자업자득으로 돌아왔다.","category":"태도·교훈"},{"id":25,"word":"인과응보","hanja":"因果應報","chars":"因 인할 인 · 果 열매 과 · 應 응할 응 · 報 갚을 보","meaning":"원인에 따라 결과가 따르고 선악에는 반드시 보답이 있음","example":"작은 선행이 큰 도움으로 돌아오는 것이 인과응보다.","category":"태도·교훈"},{"id":26,"word":"온고지신","hanja":"溫故知新","chars":"溫 따뜻할 온 · 故 옛 고 · 知 알 지 · 新 새 신","meaning":"옛것을 익혀 새로운 것을 알게 됨","example":"온고지신의 태도로 지난 오답 노트를 다시 폈다.","category":"태도·교훈"},{"id":27,"word":"수주대토","hanja":"守株待兎","chars":"守 지킬 수 · 株 그루 주 · 待 기다릴 대 · 兎 토끼 토","meaning":"이뤄지지 않을 일을 옛 요행만 바라며 기다림","example":"비법만 찾는 수주대토 같은 태도로는 실력이 늘지 않는다.","category":"태도·교훈"},{"id":28,"word":"망양지탄","hanja":"亡羊之歎","chars":"亡 망할 망 · 羊 양 양 · 之 갈 지 · 歎 탄식할 탄","meaning":"갈림길이 많아 길을 잃은 양을 찾을 길이 없음을 탄식함","example":"학과 선택을 앞두고 망양지탄으로 날을 새웠다.","category":"태도·교훈"},{"id":29,"word":"조삼모사","hanja":"朝三暮四","chars":"朝 아침 조 · 三 석 삼 · 暮 저물 모 · 四 넉 사","meaning":"간사한 꾀로 남을 잠시 속임","example":"값만 바꿔 착시를 주는 조삼모사식 할인은 곧 들통 난다.","category":"태도·교훈"},{"id":30,"word":"견강부회","hanja":"牽強附會","chars":"牽 끌 견 · 強 굳셀 강 · 附 붙을 부 · 會 모일 회","meaning":"이치에 맞지 않는 말을 억지로 끌어다 맞춤","example":"선지의 견강부회한 해석이 오답의 원인이었다.","category":"태도·교훈"},{"id":31,"word":"금상첨화","hanja":"錦上添花","chars":"錦 비단 금 · 上 위 상 · 添 더할 첨 · 花 꽃 화","meaning":"좋은 일에 더 좋은 일이 겹침","example":"장학금을 받은 데다 발표까지 잘해 금상첨화였다.","category":"태도·교훈"},{"id":32,"word":"호가호위","hanja":"狐假虎威","chars":"狐 여우 호 · 假 빌릴 가 · 虎 범 호 · 威 위엄 위","meaning":"남의 힘을 빌려 위세를 부림","example":"상사의 이름을 걸고 호가호위하는 태도는 곧 들통났다.","category":"태도·교훈"},{"id":33,"word":"사필귀정","hanja":"事必歸正","chars":"事 일 사 · 必 반드시 필 · 歸 돌아갈 귀 · 正 바를 정","meaning":"모든 일은 결국 바른대로 돌아감","example":"누명이 벗겨지는 것을 보며 사필귀정이라 여겼다.","category":"태도·교훈"},{"id":34,"word":"마이동풍","hanja":"馬耳東風","chars":"馬 말 마 · 耳 귀 이 · 東 동녘 동 · 風 바람 풍","meaning":"남의 말을 귀담아듣지 않고 흘려버림","example":"아무리 타일러도 마이동풍이라 조언이 소용없었다.","category":"태도·교훈"},{"id":35,"word":"오합지졸","hanja":"烏合之卒","chars":"烏 까마귀 오 · 合 합할 합 · 之 갈 지 · 卒 군사 졸","meaning":"까마귀 떼처럼 임시로 모인 질서 없는 무리","example":"준비 없이 모인 오합지졸로는 대회를 치를 수 없었다.","category":"태도·교훈"},{"id":36,"word":"타산지석","hanja":"他山之石","chars":"他 다를 타 · 山 뫼 산 · 之 갈 지 · 石 돌 석","meaning":"남의 하찮은 언행도 나를 닦는 거울이 됨","example":"친구의 실패를 타산지석으로 삼아 계획을 다시 짰다.","category":"태도·교훈"},{"id":37,"word":"반면교사","hanja":"反面敎師","chars":"反 돌이킬 반 · 面 낯 면 · 敎 가르칠 교 · 師 스승 사","meaning":"남의 잘못된 점에서 배우는 가르침","example":"선배의 태만은 후배들에게 반면교사가 되었다.","category":"태도·교훈"},{"id":38,"word":"유비무환","hanja":"有備無患","chars":"有 있을 유 · 備 갖출 비 · 無 없을 무 · 患 근심 환","meaning":"미리 준비하면 걱정할 일이 없음","example":"우산을 챙긴 유비무환 덕에 소나기를 피했다.","category":"태도·교훈"},{"id":39,"word":"금과옥조","hanja":"金科玉條","chars":"金 쇠 금 · 科 과목 과 · 玉 구슬 옥 · 條 조목 조","meaning":"소중히 여겨 반드시 지켜야 할 규범","example":"안전 수칙은 현장의 금과옥조로 여겨야 한다.","category":"태도·교훈"},{"id":40,"word":"다다익선","hanja":"多多益善","chars":"多 많을 다 · 多 많을 다 · 益 더할 익 · 善 좋을 선","meaning":"많으면 많을수록 좋음","example":"어휘는 다다익선이라며 매일 새 단어를 외웠다.","category":"태도·교훈"},{"id":41,"word":"관포지교","hanja":"管鮑之交","chars":"管 대롱 관 · 鮑 전복 포 · 之 갈 지 · 交 사귈 교","meaning":"이해를 떠나 깊이 믿는 친구 사이","example":"돈 문제로도 흔들리지 않는 관포지교를 나눴다.","category":"인간관계·처세"},{"id":42,"word":"수어지교","hanja":"水魚之交","chars":"水 물 수 · 魚 물고기 어 · 之 갈 지 · 交 사귈 교","meaning":"물과 물고기처럼 떼려야 뗄 수 없는 사이","example":"두 사람은 수어지교처럼 늘 함께 다녔다.","category":"인간관계·처세"},{"id":43,"word":"죽마고우","hanja":"竹馬故友","chars":"竹 대 죽 · 馬 말 마 · 故 옛 고 · 友 벗 우","meaning":"대나무 말을 타고 놀던 어릴 적 친구","example":"죽마고우와 성인이 되어 다시 만나 반가웠다.","category":"인간관계·처세"},{"id":44,"word":"막역지우","hanja":"莫逆之友","chars":"莫 없을 막 · 逆 거스를 역 · 之 갈 지 · 友 벗 우","meaning":"허물없이 마음이 통하는 친구","example":"서로의 속마음까지 아는 막역지우가 되었다.","category":"인간관계·처세"},{"id":45,"word":"견원지간","hanja":"犬猿之間","chars":"犬 개 견 · 猿 원숭이 원 · 之 갈 지 · 間 사이 간","meaning":"개와 원숭이처럼 사이가 매우 나쁜 관계","example":"두 반은 견원지간처럼 대회 때마다 맞섰다.","category":"인간관계·처세"},{"id":46,"word":"이심전심","hanja":"以心傳心","chars":"以 써 이 · 心 마음 심 · 傳 전할 전 · 心 마음 심","meaning":"말하지 않아도 마음이 서로 통함","example":"눈짓만으로 답을 맞히는 이심전심의 호흡을 보였다.","category":"인간관계·처세"},{"id":47,"word":"역지사지","hanja":"易地思之","chars":"易 바꿀 역 · 地 땅 지 · 思 생각 사 · 之 갈 지","meaning":"상대의 처지로 바꾸어 생각함","example":"역지사지로 친구의 사정을 헤아리니 화가 풀렸다.","category":"인간관계·처세"},{"id":48,"word":"아전인수","hanja":"我田引水","chars":"我 나 아 · 田 밭 전 · 引 끌 인 · 水 물 수","meaning":"자기에게 이롭게만 해석함","example":"아전인수로 자료를 골라 인용하는 태도는 반발을 샀다.","category":"인간관계·처세"},{"id":49,"word":"언중유골","hanja":"言中有骨","chars":"言 말씀 언 · 中 가운데 중 · 有 있을 유 · 骨 뼈 골","meaning":"말 속에 뼈가 있듯 예사롭지 않은 뜻이 숨어 있음","example":"선생님의 언중유골에 반 아이들이 조용해졌다.","category":"인간관계·처세"},{"id":50,"word":"이구동성","hanja":"異口同聲","chars":"異 다를 이 · 口 입 구 · 同 한가지 동 · 聲 소리 성","meaning":"여러 사람이 한목소리로 같은 말을 함","example":"신입 회장의 성실함은 이구동성으로 인정받았다.","category":"인간관계·처세"},{"id":51,"word":"일언지하","hanja":"一言之下","chars":"一 한 일 · 言 말씀 언 · 之 갈 지 · 下 아래 하","meaning":"한마디로 단번에 거절함","example":"부탁을 일언지하에 거절하는 친구의 단호함이 부러웠다.","category":"인간관계·처세"},{"id":52,"word":"배은망덕","hanja":"背恩忘德","chars":"背 등질 배 · 恩 은혜 은 · 忘 잊을 망 · 德 덕 덕","meaning":"입은 은혜를 잊고 배반함","example":"도움을 받고도 돌아서는 배은망덕한 행동은 경계해야 한다.","category":"인간관계·처세"},{"id":53,"word":"결초보은","hanja":"結草報恩","chars":"結 맺을 결 · 草 풀 초 · 報 갚을 보 · 恩 은혜 은","meaning":"죽어서도 잊지 않고 은혜를 갚음","example":"선배의 도움을 결초보은의 마음으로 기억하고 있다.","category":"인간관계·처세"},{"id":54,"word":"금의환향","hanja":"錦衣還鄕","chars":"錦 비단 금 · 衣 옷 의 · 還 돌아올 환 · 鄕 고향 향","meaning":"성공한 모습으로 고향에 돌아옴","example":"오랜 유학 끝에 교수로 금의환향한 선배가 특강을 했다.","category":"인간관계·처세"},{"id":55,"word":"지피지기","hanja":"知彼知己","chars":"知 알 지 · 彼 저 피 · 知 알 지 · 己 몸 기","meaning":"상대와 자신을 모두 앎","example":"지피지기로 상대의 약점을 미리 분석했다.","category":"인간관계·처세"},{"id":56,"word":"동병상련","hanja":"同病相憐","chars":"同 한가지 동 · 病 병 병 · 相 서로 상 · 憐 불쌍히 여길 련","meaning":"같은 어려움을 겪는 사람끼리 서로 불쌍히 여김","example":"야간 자율학습을 함께한 친구들과는 동병상련의 정이 생겼다.","category":"인간관계·처세"},{"id":57,"word":"유유상종","hanja":"類類相從","chars":"類 무리 류 · 類 무리 류 · 相 서로 상 · 從 따를 종","meaning":"비슷한 사람끼리 서로 모임","example":"독서 모임이 커지는 것을 보니 유유상종이라 했다.","category":"인간관계·처세"},{"id":58,"word":"상부상조","hanja":"相扶相助","chars":"相 서로 상 · 扶 도울 부 · 相 서로 상 · 助 도울 조","meaning":"서로 돕고 도움","example":"조별 과제는 상부상조로 나눠 맡아야 빨리 끝난다.","category":"인간관계·처세"},{"id":59,"word":"문전성시","hanja":"門前成市","chars":"門 문 문 · 前 앞 전 · 成 이룰 성 · 市 저자 시","meaning":"찾아오는 사람이 많아 문 앞이 시장 같음","example":"새로 문 연 카페는 주말마다 문전성시를 이뤘다.","category":"인간관계·처세"},{"id":60,"word":"일석이조","hanja":"一石二鳥","chars":"一 한 일 · 石 돌 석 · 二 두 이 · 鳥 새 조","meaning":"한 가지 일로 두 가지 이득을 봄","example":"자전거 등교는 운동과 절약을 함께하는 일석이조다.","category":"인간관계·처세"},{"id":61,"word":"우공이산","hanja":"愚公移山","chars":"愚 어리석을 우 · 公 공평할 공 · 移 옮길 이 · 山 뫼 산","meaning":"어리석어 보여도 꾸준히 하면 큰일을 이룸","example":"매일 한 장씩 정리한 노트가 우공이산이 되어 성적을 올렸다.","category":"노력·성취"},{"id":62,"word":"마부작침","hanja":"磨斧作針","chars":"磨 갈 마 · 斧 도끼 부 · 作 지을 작 · 針 바늘 침","meaning":"도끼를 갈아 바늘을 만들 듯 끈기 있게 노력함","example":"마부작침의 각오로 매일 단어 20개를 외웠다.","category":"노력·성취"},{"id":63,"word":"형설지공","hanja":"螢雪之功","chars":"螢 반딧불 형 · 雪 눈 설 · 之 갈 지 · 功 공 공","meaning":"가난 속에서도 반딧불과 눈빛으로 공부한 노력","example":"형설지공의 정신으로 늦은 밤까지 책을 폈다.","category":"노력·성취"},{"id":64,"word":"수불석권","hanja":"手不釋卷","chars":"手 손 수 · 不 아닌 불 · 釋 놓을 석 · 卷 책 권","meaning":"책을 손에서 놓지 않음","example":"그 친구는 수불석권으로 지문 분석법을 익혔다.","category":"노력·성취"},{"id":65,"word":"절차탁마","hanja":"切磋琢磨","chars":"切 끊을 절 · 磋 갈 차 · 琢 다듬을 탁 · 磨 갈 마","meaning":"서로 가르치고 배우며 학문과 인격을 닦음","example":"친구들과 토론으로 절차탁마한 시간이 큰 힘이 됐다.","category":"노력·성취"},{"id":66,"word":"청출어람","hanja":"靑出於藍","chars":"靑 푸를 청 · 出 날 출 · 於 어조사 어 · 藍 쪽 람","meaning":"제자가 스승보다 나아짐","example":"제자의 풀이가 스승보다 정확해 청출어람이라는 칭찬을 들었다.","category":"노력·성취"},{"id":67,"word":"일취월장","hanja":"日就月將","chars":"日 날 일 · 就 나아갈 취 · 月 달 월 · 將 나아갈 장","meaning":"날로 달로 발전함","example":"꾸준히 독서를 하자 독해력이 일취월장했다.","category":"노력·성취"},{"id":68,"word":"대기만성","hanja":"大器晩成","chars":"大 큰 대 · 器 그릇 기 · 晩 늦을 만 · 成 이룰 성","meaning":"큰 그릇은 늦게 이루어짐","example":"늦게 두각을 나타낸 그는 대기만성의 표본이었다.","category":"노력·성취"},{"id":69,"word":"괄목상대","hanja":"刮目相對","chars":"刮 긁을 괄 · 目 눈 목 · 相 서로 상 · 對 대할 대","meaning":"눈을 비비고 다시 볼 만큼 크게 발전함","example":"한 달 만에 괄목상대할 만큼 실력이 늘었다.","category":"노력·성취"},{"id":70,"word":"백절불굴","hanja":"百折不屈","chars":"百 일백 백 · 折 꺾을 절 · 不 아닌 불 · 屈 굽힐 굴","meaning":"백 번 꺾여도 굽히지 않음","example":"재수 끝에 합격한 누나의 백절불굴 정신을 본받고 싶다.","category":"노력·성취"},{"id":71,"word":"고진감래","hanja":"苦盡甘來","chars":"苦 쓸 고 · 盡 다할 진 · 甘 달 감 · 來 올 래","meaning":"고생 끝에 즐거움이 옴","example":"시험 기간을 버티면 고진감래가 찾아온다.","category":"노력·성취"},{"id":72,"word":"자수성가","hanja":"自手成家","chars":"自 스스로 자 · 手 손 수 · 成 이룰 성 · 家 집 가","meaning":"물려받은 것 없이 스스로 재산과 지위를 이룸","example":"자수성가한 사장님의 이야기가 동기 부여가 됐다.","category":"노력·성취"},{"id":73,"word":"문일지십","hanja":"聞一知十","chars":"聞 들을 문 · 一 한 일 · 知 알 지 · 十 열 십","meaning":"하나를 들으면 열을 앎","example":"문일지십으로 설명을 금세 응용하는 학생이었다.","category":"노력·성취"},{"id":74,"word":"노심초사","hanja":"勞心焦思","chars":"勞 일할 노 · 心 마음 심 · 焦 탈 초 · 思 생각 사","meaning":"마음을 애태우며 걱정하고 궁리함","example":"동아리 지원서를 쓰느라 밤새 노심초사했다.","category":"노력·성취"},{"id":75,"word":"종횡무진","hanja":"縱橫無盡","chars":"縱 세로 종 · 橫 가로 횡 · 無 없을 무 · 盡 다할 진","meaning":"거침없이 자유롭게 행동함","example":"주장은 운동장을 종횡무진하며 경기를 이끌었다.","category":"노력·성취"},{"id":76,"word":"적재적소","hanja":"適材適所","chars":"適 맞을 적 · 材 재목 재 · 適 맞을 적 · 所 바 소","meaning":"알맞은 재능을 알맞은 자리에 씀","example":"각자 잘하는 일을 맡긴 적재적소 배치가 성과를 냈다.","category":"노력·성취"},{"id":77,"word":"명실상부","hanja":"名實相符","chars":"名 이름 명 · 實 열매 실 · 相 서로 상 · 符 부호 부","meaning":"이름과 실제가 서로 맞음","example":"명실상부한 최고의 문학 교재라 불릴 만했다.","category":"노력·성취"},{"id":78,"word":"입신양명","hanja":"立身揚名","chars":"立 설 립 · 身 몸 신 · 揚 날릴 양 · 名 이름 명","meaning":"출세해 이름을 널리 드러냄","example":"입신양명만을 바라며 공부하는 것은 아닐 것이다.","category":"노력·성취"},{"id":79,"word":"일편단심","hanja":"一片丹心","chars":"一 한 일 · 片 조각 편 · 丹 붉을 단 · 心 마음 심","meaning":"한결같이 변함없는 참마음","example":"십 년째 같은 꿈을 향해 일편단심으로 나아갔다.","category":"노력·성취"},{"id":80,"word":"거두절미","hanja":"去頭截尾","chars":"去 갈 거 · 頭 머리 두 · 截 끊을 절 · 尾 꼬리 미","meaning":"앞뒤 사정을 빼고 요점만 말함","example":"거두절미하고 결론부터 말하면 계획은 취소되었다.","category":"노력·성취"},{"id":81,"word":"인면수심","hanja":"人面獸心","chars":"人 사람 인 · 面 낯 면 · 獸 짐승 수 · 心 마음 심","meaning":"얼굴은 사람이지만 마음은 짐승 같은 사람","example":"그런 인면수심의 짓을 저지른 사람은 처음 보았다.","category":"비판·풍자"},{"id":82,"word":"우이독경","hanja":"牛耳讀經","chars":"牛 소 우 · 耳 귀 이 · 讀 읽을 독 · 經 글 경","meaning":"소의 귀에 경을 읽어 줘도 듣지 않음","example":"교칙을 지키라는 당부는 우이독경이 되어 버렸다.","category":"비판·풍자"},{"id":83,"word":"지록위마","hanja":"指鹿爲馬","chars":"指 가리킬 지 · 鹿 사슴 록 · 爲 될 위 · 馬 말 마","meaning":"사슴을 말이라고 우기며 윗사람을 속임","example":"자료를 왜곡해 사실을 호도하는 것은 지록위마와 다름없다.","category":"비판·풍자"},{"id":84,"word":"유언비어","hanja":"流言蜚語","chars":"流 흐를 유 · 言 말씀 언 · 蜚 바퀴 비 · 語 말씀 어","meaning":"근거 없이 떠도는 말","example":"유언비어로 반 친구들이 오해를 받는 일을 막아야 한다.","category":"비판·풍자"},{"id":85,"word":"시시비비","hanja":"是是非非","chars":"是 옳을 시 · 是 옳을 시 · 非 아닐 비 · 非 아닐 비","meaning":"옳고 그름을 가리며 따져 밝힘","example":"시시비비를 가리지 않고 무조건 감싸는 것은 문제다.","category":"비판·풍자"},{"id":86,"word":"자가당착","hanja":"自家撞着","chars":"自 스스로 자 · 家 집 가 · 撞 칠 당 · 着 붙을 착","meaning":"앞뒤 말이나 행동이 서로 맞지 않음","example":"본문의 주장이 결론에서 뒤집히는 자가당착을 보였다.","category":"비판·풍자"},{"id":87,"word":"표리부동","hanja":"表裏不同","chars":"表 겉 표 · 裏 속 리 · 不 아닌 불 · 同 한가지 동","meaning":"겉과 속이 다름","example":"웃는 얼굴 뒤에 소문을 내는 표리부동을 경계해야 한다.","category":"비판·풍자"},{"id":88,"word":"양두구육","hanja":"羊頭狗肉","chars":"羊 양 양 · 頭 머리 두 · 狗 개 구 · 肉 고기 육","meaning":"겉은 그럴듯하나 속은 엉터리임","example":"학습 앱이라더니 광고만 가득한 양두구육이었다.","category":"비판·풍자"},{"id":89,"word":"작심삼일","hanja":"作心三日","chars":"作 지을 작 · 心 마음 심 · 三 석 삼 · 日 날 일","meaning":"마음먹은 지 사흘을 못 감","example":"다이어트 결심이 작심삼일로 끝나지 않도록 계획표를 붙였다.","category":"비판·풍자"},{"id":90,"word":"갑론을박","hanja":"甲論乙駁","chars":"甲 갑옷 갑 · 論 논할 론 · 乙 새 을 · 駁 논박할 박","meaning":"서로 자기 주장을 내세우며 논박함","example":"급식 규칙을 두고 반에서 갑론을박이 벌어졌다.","category":"비판·풍자"},{"id":91,"word":"적반하장","hanja":"賊反荷杖","chars":"賊 도둑 적 · 反 돌이킬 반 · 荷 멜 하 · 杖 지팡이 장","meaning":"잘못한 사람이 오히려 큰소리를 침","example":"선물을 내가 숨겼다는 친구의 말은 적반하장도 유분수였다.","category":"비판·풍자"},{"id":92,"word":"설왕설래","hanja":"說往說來","chars":"說 말씀 설 · 往 갈 왕 · 說 말씀 설 · 來 올 래","meaning":"이리저리 말이 오가며 의견이 분분함","example":"개표 결과를 놓고 주민들 사이에 설왕설래가 이어졌다.","category":"비판·풍자"},{"id":93,"word":"무위도식","hanja":"無爲徒食","chars":"無 없을 무 · 爲 할 위 · 徒 무리 도 · 食 먹을 식","meaning":"일하지 않고 놀고먹음","example":"무위도식하는 생활에 익숙해지면 의지가 흐려진다.","category":"비판·풍자"},{"id":94,"word":"수수방관","hanja":"袖手傍觀","chars":"袖 소매 수 · 手 손 수 · 傍 곁 방 · 觀 볼 관","meaning":"팔짱을 끼고 곁에서 보고만 있음","example":"친구가 악플에 시달릴 때 수수방관하지 않았다.","category":"비판·풍자"},{"id":95,"word":"구밀복검","hanja":"口蜜腹劍","chars":"口 입 구 · 蜜 꿀 밀 · 腹 배 복 · 劍 칼 검","meaning":"입에는 꿀을 바르고 배에는 칼을 품음","example":"칭찬만 하며 뒤에서 흉을 보는 구밀복검을 경계하자.","category":"비판·풍자"},{"id":96,"word":"도청도설","hanja":"道聽塗說","chars":"道 길 도 · 聽 들을 청 · 塗 길 도 · 說 말씀 설","meaning":"길거리에서 듣고 본 것을 그대로 옮겨 말함","example":"확인되지 않은 말을 도청도설로 전하는 습관은 고쳐야 한다.","category":"비판·풍자"},{"id":97,"word":"부화뇌동","hanja":"附和雷同","chars":"附 붙을 부 · 和 화할 화 · 雷 우레 뇌 · 同 한가지 동","meaning":"주견 없이 남의 의견에 따라감","example":"친구들이 다 산다고 부화뇌동하지 말고 필요한지 따져 보자.","category":"비판·풍자"},{"id":98,"word":"자승자박","hanja":"自繩自縛","chars":"自 스스로 자 · 繩 줄 승 · 自 스스로 자 · 縛 묶을 박","meaning":"자기 꾀에 자기가 얽혀 옴짝달싹 못함","example":"거짓말을 덧붙이다 자승자박이 되어 결국 사과했다.","category":"비판·풍자"},{"id":99,"word":"유명무실","hanja":"有名無實","chars":"有 있을 유 · 名 이름 명 · 無 없을 무 · 實 열매 실","meaning":"이름만 있고 실제 내용이 없음","example":"유명무실한 동아리 운영비 집행이 문제가 됐다.","category":"비판·풍자"},{"id":100,"word":"이율배반","hanja":"二律背反","chars":"二 두 이 · 律 법칙 률 · 背 등질 배 · 反 돌이킬 반","meaning":"두 원칙이 서로 어긋나 모순되는 것","example":"자유롭되 규제는 없애라는 요구는 이율배반이다.","category":"비판·풍자"}];
-</script>
 <script>
 (function(){
   'use strict';
-  const CATS = ['상황·위기','태도·교훈','인간관계·처세','노력·성취','비판·풍자'];
-  const BY_ID = {};
-  DATA.forEach(function(d){ BY_ID[d.id] = d; });
-
-  /* ---------- 저장소 ---------- */
-  const store = (function(){
-    let mem = {};
-    let ok = false;
-    try { localStorage.setItem('__saja_t','1'); localStorage.removeItem('__saja_t'); ok = true; } catch(e){ ok = false; }
-    return {
-      get: function(k, dflt){
-        try {
-          const raw = ok ? localStorage.getItem(k) : mem[k];
-          if (raw === null || raw === undefined) return dflt;
-          return JSON.parse(raw);
-        } catch(e){ return dflt; }
-      },
-      set: function(k, v){
-        try { const s = JSON.stringify(v); if (ok) localStorage.setItem(k, s); else mem[k] = s; } catch(e){}
-      }
-    };
-  })();
-
-  /* 저장 키: 학습 표시는 v1, 이어보기 상태는 session·quiz */
-  const SESSION_KEY = 'saja.session.v1';
-  const QUIZ_KEY = 'saja.quiz.v1';
-  const CONFUSED_FILTER = '★ 헷갈려요';
-  const savedSession = store.get(SESSION_KEY, null) || {};
-
-  const learned = new Set(store.get('saja.learned.v1', []));
-  const confused = new Set(store.get('saja.confused.v1', []));
-  function save(){
-    store.set('saja.learned.v1', Array.from(learned));
-    store.set('saja.confused.v1', Array.from(confused));
-    updateProgress();
+  function read(key){
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return [];
+      var v = JSON.parse(raw);
+      return Array.isArray(v) ? v : [];
+    } catch (e){ return []; }
   }
-
-  /* ---------- 공통 ---------- */
-  const $ = function(id){ return document.getElementById(id); };
-  const shuffle = function(arr){
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--){
-      const j = Math.floor(Math.random() * (i + 1));
-      const t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  };
-  let toastTimer = null;
-  function toast(msg){
-    const el = $('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+  function paint(app, prefix, total){
+    var n = read(prefix + '.learned.v1').length;
+    var c = read(prefix + '.confused.v1').length;
+    if (n > total) n = total;
+    var bar = document.getElementById(app + 'Bar');
+    if (bar) bar.style.width = (n / total * 100) + '%';
+    var le = document.getElementById(app + 'Learned');
+    var co = document.getElementById(app + 'Confused');
+    if (le) le.textContent = n;
+    if (co) co.textContent = c;
   }
-  function updateProgress(){
-    const n = learned.size;
-    $('progBar').style.width = (n / DATA.length * 100) + '%';
-    $('progTxt').innerHTML = '외웠어요 <b>' + n + '</b> / ' + DATA.length;
-    $('confTxt').innerHTML = '★ 헷갈려요 <b>' + confused.size + '</b>';
-    $('infoLearned').textContent = n;
-    $('infoConfused').textContent = confused.size;
-    $('confCount').textContent = confused.size;
-    $('listRate').textContent = '진도 ' + Math.round(n / DATA.length * 100) + '%';
-  }
-
-  /* ---------- 탭 ---------- */
-  let currentView = 'card';
-  function go(view, silent){
-    currentView = view;
-    document.querySelectorAll('.view').forEach(function(v){
-      v.classList.toggle('hidden', v.id !== 'view-' + view);
-    });
-    document.querySelectorAll('.tab').forEach(function(t){
-      t.classList.toggle('on', t.dataset.view === view);
-    });
-    if (view === 'card') renderCard({ silent: silent === true });
-    if (view === 'list') renderList();
-    window.scrollTo(0, 0);
-  }
-  document.querySelectorAll('.tab').forEach(function(t){
-    t.addEventListener('click', function(){ go(t.dataset.view); saveSession(); });
-  });
-
-  /* ---------- 카드 모드 ---------- */
-  const cardEl = $('card');
-  const cardFilters = ['전체', CONFUSED_FILTER].concat(CATS);
-  let cardFilter = cardFilters.indexOf(savedSession.filter) >= 0 ? savedSession.filter : '전체';
-  let curId = (typeof savedSession.id === 'number') ? savedSession.id : null;
-  let flipped = false;
-
-  const cf = $('cardFilter');
-  cf.innerHTML = cardFilters.map(function(c){
-    return '<option value="' + c + '">' + (c === '전체' ? '전체 100개' : c) + '</option>';
-  }).join('');
-  cf.value = cardFilter;
-  cf.addEventListener('change', function(){
-    cardFilter = cf.value;
-    curId = null;            // 필터를 바꾸면 그 목록의 첫 카드부터
-    renderCard();
-    saveSession();
-  });
-
-  function cardPool(){
-    if (cardFilter === '전체') return DATA;
-    if (cardFilter === CONFUSED_FILTER) return DATA.filter(function(d){ return confused.has(d.id); });
-    return DATA.filter(function(d){ return d.category === cardFilter; });
-  }
-  function poolIndex(pool){
-    for (let k = 0; k < pool.length; k++){ if (pool[k].id === curId) return k; }
-    return -1;
-  }
-  function saveSession(){
-    store.set(SESSION_KEY, {
-      view: currentView,
-      filter: cardFilter,
-      id: curId,
-      hanja: document.body.classList.contains('hide-hanja')
-    });
-  }
-  function setHideHanja(on){
-    const b = $('btnHanja');
-    document.body.classList.toggle('hide-hanja', !!on);
-    b.classList.toggle('on', !!on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-  function setFlip(v){
-    flipped = v;
-    cardEl.classList.toggle('flipped', v);
-  }
-  cardEl.addEventListener('click', function(){ setFlip(!flipped); });
-
-  function renderCard(opts){
-    let pool = cardPool();
-    if (!pool.length && cardFilter === CONFUSED_FILTER){
-      if (!opts || !opts.silent) toast('★ 헷갈려요 카드가 없어서 전체로 돌아왔어요');
-      cardFilter = '전체';
-      cf.value = '전체';
-      curId = null;
-      pool = cardPool();
-    }
-    if (!pool.length) return;
-    let idx = poolIndex(pool);
-    if (idx < 0) idx = 0;    // 저장된 카드가 이 목록에 없으면 첫 카드로
-    curId = pool[idx].id;
-    const d = pool[idx];
-    $('cardWord').textContent = d.word;
-    $('cardHanja').textContent = d.hanja;
-    $('cardCat').textContent = d.category;
-    $('backWord').textContent = d.word;
-    $('backHanja').textContent = d.hanja;
-    $('cardChars').innerHTML = d.chars.split(' · ').map(function(t){
-      const p = t.split(' ');
-      return '<span class="tok"><b>' + p[0] + '</b> ' + p.slice(1).join(' ') + '</span>';
-    }).join('');
-    $('cardMeaning').textContent = d.meaning;
-    $('cardExample').textContent = d.example;
-    $('cardPos').innerHTML = (idx + 1) + ' / ' + pool.length + '<small>' + (cardFilter === '전체' ? '탭해서 뒤집기' : cardFilter) + '</small>';
-    $('btnLearned').classList.toggle('on', learned.has(d.id));
-    $('btnConfused').classList.toggle('on', confused.has(d.id));
-    $('btnLearned').innerHTML = '<span class="ico">✓</span> ' + (learned.has(d.id) ? '외웠어요' : '외웠어요');
-    $('btnConfused').innerHTML = '<span class="ico">★</span> ' + (confused.has(d.id) ? '헷갈려요' : '헷갈려요');
-    setFlip(false);
-  }
-  function moveCard(delta){
-    const pool = cardPool();
-    if (!pool.length) return;
-    let idx = poolIndex(pool);
-    if (idx < 0) idx = 0;
-    idx = (idx + delta + pool.length) % pool.length;
-    curId = pool[idx].id;
-    renderCard();
-    saveSession();
-  }
-  $('btnPrev').addEventListener('click', function(){ moveCard(-1); });
-  $('btnNext').addEventListener('click', function(){ moveCard(1); });
-  function toggleMark(set, d, onMsg, offMsg){
-    const before = Math.max(poolIndex(cardPool()), 0);
-    if (set.has(d.id)) { set.delete(d.id); toast(offMsg); }
-    else { set.add(d.id); toast(onMsg); }
-    save();
-    const pool = cardPool();
-    // ★ 헷갈려요 목록에서 빠지면 같은 자리에 오는 다음 카드를 보여 준다
-    if (pool.length && poolIndex(pool) < 0) curId = pool[Math.min(before, pool.length - 1)].id;
-    renderCard();
-    saveSession();
-  }
-  $('btnLearned').addEventListener('click', function(){
-    const d = cardPool()[poolIndex(cardPool())];
-    if (!d) return;
-    toggleMark(learned, d, '✓ 외웠어요에 담았어요', '✓ 표시를 지웠어요');
-  });
-  $('btnConfused').addEventListener('click', function(){
-    const d = cardPool()[poolIndex(cardPool())];
-    if (!d) return;
-    toggleMark(confused, d, '★ 헷갈려요에 담았어요', '★ 표시를 지웠어요');
-  });
-  $('btnHanja').addEventListener('click', function(){
-    setHideHanja(!document.body.classList.contains('hide-hanja'));
-    saveSession();
-  });
-
-  /* ---------- 퀴즈 ---------- */
-  const quiz = { scope: 'all', dir: 'w2m', qs: [], i: 0, correct: 0, wrong: [], answered: false, chosen: null };
-
-  function saveQuiz(){
-    if (!quiz.qs.length || !quiz.qs[quiz.i]){ store.set(QUIZ_KEY, null); return; }
-    store.set(QUIZ_KEY, {
-      scope: quiz.scope,
-      dir: quiz.dir,
-      qs: quiz.qs.map(function(q){ return { id: q.item.id, dir: q.dir }; }),
-      i: quiz.i,
-      correct: quiz.correct,
-      wrong: quiz.wrong.slice(),
-      chosen: quiz.answered ? quiz.chosen : null
-    });
-  }
-  function restoreQuiz(){
-    const s = store.get(QUIZ_KEY, null);
-    if (!s || !s.qs || !s.qs.length) return false;
-    if (typeof s.i !== 'number' || s.i < 0 || s.i >= s.qs.length) return false;
-    for (let k = 0; k < s.qs.length; k++){ if (!BY_ID[s.qs[k].id]) return false; }
-    quiz.scope = s.scope === 'confused' ? 'confused' : 'all';
-    quiz.dir = (s.dir === 'm2w' || s.dir === 'mix') ? s.dir : 'w2m';
-    quiz.qs = s.qs.map(function(q){
-      const item = BY_ID[q.id];
-      const dir = q.dir === 'm2w' ? 'm2w' : 'w2m';
-      return { item: item, dir: dir, opts: makeOptions(item, dir, DATA) };
-    });
-    quiz.i = s.i;
-    quiz.correct = Number(s.correct) || 0;
-    quiz.wrong = Array.isArray(s.wrong) ? s.wrong.filter(function(id){ return !!BY_ID[id]; }) : [];
-    quiz.answered = false;
-    quiz.chosen = null;
-
-    const sc = document.querySelector('input[name="scope"][value="' + quiz.scope + '"]');
-    if (sc) sc.checked = true;
-    const dr = document.querySelector('input[name="dir"][value="' + quiz.dir + '"]');
-    if (dr) dr.checked = true;
-
-    $('quizStart').classList.add('hidden');
-    $('quizResult').classList.add('hidden');
-    $('quizPlay').classList.remove('hidden');
-    $('qTotal').textContent = String(quiz.qs.length);
-    renderQuestion();
-    if (typeof s.chosen === 'string'){
-      quiz.answered = true;
-      quiz.chosen = s.chosen;
-      saveQuiz();
-      paintAnswer();
-    }
-    return true;
-  }
-
-  function makeOptions(item, dir, source){
-    const key = dir === 'w2m' ? 'meaning' : 'word';
-    const answer = item[key];
-    const others = shuffle(source.filter(function(x){ return x.id !== item.id; }));
-    const picked = [];
-    for (let k = 0; k < others.length && picked.length < 3; k++){
-      const v = others[k][key];
-      if (v !== answer && picked.indexOf(v) === -1) picked.push(v);
-    }
-    return shuffle(picked.concat([answer]));
-  }
-
-  function startQuiz(onlyWrong){
-    let pool;
-    if (onlyWrong){
-      pool = quiz.wrong.map(function(id){ return BY_ID[id]; }).filter(Boolean);
-    } else {
-      pool = quiz.scope === 'confused' ? DATA.filter(function(d){ return confused.has(d.id); }) : DATA.slice();
-    }
-    if (!pool.length){
-      toast('★ 헷갈려요 카드가 없어요. 먼저 표시해 주세요.');
-      return;
-    }
-    const picked = shuffle(pool).slice(0, Math.min(10, pool.length));
-    quiz.qs = picked.map(function(item){
-      const dir = (quiz.dir === 'mix') ? (Math.random() < 0.5 ? 'w2m' : 'm2w') : quiz.dir;
-      return { item: item, dir: dir, opts: makeOptions(item, dir, DATA) };
-    });
-    quiz.i = 0; quiz.correct = 0; quiz.wrong = []; quiz.answered = false; quiz.chosen = null;
-    $('quizStart').classList.add('hidden');
-    $('quizResult').classList.add('hidden');
-    $('quizPlay').classList.remove('hidden');
-    $('qTotal').textContent = String(quiz.qs.length);
-    renderQuestion();
-    saveQuiz();
-  }
-
-  function renderQuestion(){
-    const q = quiz.qs[quiz.i];
-    quiz.answered = false;
-    quiz.chosen = null;
-    $('qNum').textContent = String(quiz.i + 1);
-    $('qScore').textContent = '정답 ' + quiz.correct;
-    $('qBarFill').style.width = ((quiz.i) / quiz.qs.length * 100) + '%';
-    const isW2M = q.dir === 'w2m';
-    $('qVerb').textContent = isW2M ? '이 사자성어의 뜻은?' : '이 뜻에 맞는 사자성어는?';
-    $('qText').textContent = isW2M ? q.item.word : q.item.meaning;
-    $('qText').classList.toggle('meaning', !isW2M);
-    const hEl = $('qHanja');
-    if (isW2M){ hEl.textContent = q.item.hanja; hEl.classList.remove('hidden'); }
-    else { hEl.textContent = ''; hEl.classList.add('hidden'); }
-
-    const box = $('qOpts');
-    box.innerHTML = '';
-    q.opts.forEach(function(text, idx){
-      const b = document.createElement('button');
-      b.className = 'opt';
-      b.innerHTML = '<span class="num">' + (idx + 1) + '</span><span>' + escapeHtml(text) + '</span>';
-      b.addEventListener('click', function(){ answer(idx); });
-      box.appendChild(b);
-    });
-    $('qFeedback').classList.add('hidden');
-    $('qFeedback').innerHTML = '';
-    $('btnNextQ').classList.add('hidden');
-  }
-
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, function(c){
-      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
-    });
-  }
-
-  function answer(idx){
-    if (quiz.answered) return;
-    const q = quiz.qs[quiz.i];
-    quiz.answered = true;
-    quiz.chosen = q.opts[idx];
-    const correctText = q.dir === 'w2m' ? q.item.meaning : q.item.word;
-    let wasNew = false;
-    if (quiz.chosen === correctText){
-      quiz.correct++;
-    } else {
-      quiz.wrong.push(q.item.id);
-      wasNew = !confused.has(q.item.id);
-      confused.add(q.item.id);
-      save();
-    }
-    paintAnswer(wasNew);
-    saveQuiz();
-  }
-
-  function paintAnswer(wasNew){
-    const q = quiz.qs[quiz.i];
-    const correctText = q.dir === 'w2m' ? q.item.meaning : q.item.word;
-    const isRight = quiz.chosen === correctText;
-
-    const btns = Array.prototype.slice.call($('qOpts').children);
-    btns.forEach(function(b, k){
-      b.disabled = true;
-      const txt = q.opts[k];
-      if (txt === correctText) b.classList.add('correct');
-      else if (txt === quiz.chosen) b.classList.add('wrong');
-      else b.classList.add('dim');
-    });
-
-    const fb = $('qFeedback');
-    let extra = '';
-    if (!isRight){
-      extra = '<div class="auto">★ 헷갈려요에 담았어요' + (wasNew === false ? ' (이미 담긴 카드)' : '') + '</div>';
-    }
-    fb.innerHTML =
-      '<div class="res ' + (isRight ? 'ok' : 'no') + '">' + (isRight ? '정답이에요!' : '아쉬워요, 정답은 아래예요') + '</div>' +
-      '<div><span class="fw">' + escapeHtml(q.item.word) + '</span> <span class="fh">' + escapeHtml(q.item.hanja) + '</span></div>' +
-      '<div class="fc">' + escapeHtml(q.item.chars) + '</div>' +
-      '<div class="fm">' + escapeHtml(q.item.meaning) + '</div>' + extra;
-    fb.classList.remove('hidden');
-    $('qScore').textContent = '정답 ' + quiz.correct;
-    const nb = $('btnNextQ');
-    nb.textContent = (quiz.i + 1 >= quiz.qs.length) ? '결과 보기 →' : '다음 문제 →';
-    nb.classList.remove('hidden');
-  }
-
-  function nextQuestion(){
-    if (!quiz.answered) return;
-    quiz.i++;
-    if (quiz.i >= quiz.qs.length){ showResult(); }
-    else { renderQuestion(); saveQuiz(); }
-  }
-
-  function showResult(){
-    store.set(QUIZ_KEY, null);   // 결과 화면 이후에는 새 퀴즈부터
-    $('quizPlay').classList.add('hidden');
-    const total = quiz.qs.length;
-    $('rScore').innerHTML = quiz.correct + '<span> / ' + total + '</span>';
-    const rate = quiz.correct / total;
-    let msg;
-    if (rate === 1) msg = '완벽해요! 이 범위는 다 외웠네요.';
-    else if (rate >= 0.8) msg = '아주 좋아요. 틀린 것만 다시 보면 끝!';
-    else if (rate >= 0.5) msg = '절반은 넘었어요. ★ 카드로 복습해 보세요.';
-    else msg = '괜찮아요. ★ 헷갈려요 카드부터 다시 외워 봐요.';
-    $('rMsg').textContent = msg;
-
-    const box = $('rWrongs');
-    if (!quiz.wrong.length){
-      box.innerHTML = '<div class="empty" style="padding:14px 0">틀린 문제가 없어요 🎉</div>';
-    } else {
-      box.innerHTML = quiz.wrong.map(function(id){
-        const d = BY_ID[id];
-        return '<div class="wrow"><div class="wt">' + escapeHtml(d.word) + '<em>' + escapeHtml(d.hanja) + '</em></div>' +
-               '<div class="wm">' + escapeHtml(d.meaning) + '</div></div>';
-      }).join('');
-    }
-    $('btnRetryWrong').disabled = quiz.wrong.length === 0;
-    $('btnRetryWrong').style.opacity = quiz.wrong.length === 0 ? '.45' : '1';
-    $('quizResult').classList.remove('hidden');
-    window.scrollTo(0, 0);
-  }
-
-  $('btnStartQuiz').addEventListener('click', function(){
-    const sc = document.querySelector('input[name="scope"]:checked');
-    const dr = document.querySelector('input[name="dir"]:checked');
-    quiz.scope = sc ? sc.value : 'all';
-    quiz.dir = dr ? dr.value : 'w2m';
-    quiz.wrong = [];
-    startQuiz(false);
-  });
-  $('btnNextQ').addEventListener('click', nextQuestion);
-  $('btnAbortQuiz').addEventListener('click', function(){
-    if (!window.confirm('지금 풀던 퀴즈를 그만두고 처음으로 돌아갈까요?')) return;
-    store.set(QUIZ_KEY, null);
-    quiz.qs = []; quiz.i = 0; quiz.correct = 0; quiz.wrong = [];
-    quiz.answered = false; quiz.chosen = null;
-    $('quizPlay').classList.add('hidden');
-    $('quizResult').classList.add('hidden');
-    $('quizStart').classList.remove('hidden');
-  });
-  $('btnNewQuiz').addEventListener('click', function(){
-    quiz.wrong = [];
-    $('quizResult').classList.add('hidden');
-    $('quizStart').classList.remove('hidden');
-  });
-  $('btnRetryWrong').addEventListener('click', function(){
-    if (!quiz.wrong.length) return;
-    $('quizResult').classList.add('hidden');
-    $('quizPlay').classList.remove('hidden');
-    startQuiz(true);
-  });
-
-  /* ---------- 목록 ---------- */
-  let query = '';
-  let listCat = '전체';
-  let listMode = 'all';
-
-  $('catChips').innerHTML = ['전체'].concat(CATS).map(function(c){
-    return '<button class="fchip' + (c === '전체' ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>';
-  }).join('');
-  $('catChips').addEventListener('click', function(e){
-    const b = e.target.closest('[data-cat]');
-    if (!b) return;
-    listCat = b.dataset.cat;
-    Array.prototype.forEach.call($('catChips').children, function(x){ x.classList.toggle('on', x === b); });
-    renderList();
-  });
-  document.querySelectorAll('[data-mode]').forEach(function(b){
-    b.addEventListener('click', function(){
-      listMode = b.dataset.mode;
-      document.querySelectorAll('[data-mode]').forEach(function(x){ x.classList.toggle('on', x === b); });
-      renderList();
-    });
-  });
-  $('search').addEventListener('input', function(e){ query = e.target.value.trim(); renderList(); });
-
-  function matches(d, q){
-    if (!q) return true;
-    return d.word.indexOf(q) !== -1 || d.hanja.indexOf(q) !== -1 ||
-           d.meaning.indexOf(q) !== -1 || d.chars.indexOf(q) !== -1;
-  }
-
-  function renderList(){
-    const box = $('items');
-    const rows = DATA.filter(function(d){
-      if (listCat !== '전체' && d.category !== listCat) return false;
-      if (listMode === 'confused' && !confused.has(d.id)) return false;
-      if (listMode === 'learned' && !learned.has(d.id)) return false;
-      return matches(d, query);
-    });
-    $('listCount').textContent = String(rows.length);
-    if (!rows.length){
-      box.innerHTML = '<div class="empty">조건에 맞는 사자성어가 없어요.</div>';
-      return;
-    }
-    box.innerHTML = rows.map(function(d){
-      const lc = learned.has(d.id) ? ' on' : '';
-      const cc = confused.has(d.id) ? ' on' : '';
-      return '<div class="item" data-id="' + d.id + '">' +
-        '<div class="head">' +
-          '<span class="w">' + escapeHtml(d.word) + '</span>' +
-          '<span class="h">' + escapeHtml(d.hanja) + '</span>' +
-          '<span class="m">' + escapeHtml(d.meaning) + '</span>' +
-          '<span class="acts">' +
-            '<button class="mini chk' + lc + '" data-act="chk" aria-label="외웠어요">✓</button>' +
-            '<button class="mini star' + cc + '" data-act="star" aria-label="헷갈려요">★</button>' +
-          '</span>' +
-        '</div>' +
-        '<div class="detail">' +
-          '<div class="chars2">' + d.chars.split(' · ').map(function(t){
-            const p = t.split(' ');
-            return '<span class="tok"><b>' + p[0] + '</b> ' + p.slice(1).join(' ') + '</span>';
-          }).join('') + '</div>' +
-          '<div class="seclabel" style="margin-top:8px">뜻</div>' +
-          '<div style="font-size:13.5px;color:#2a3450">' + escapeHtml(d.meaning) + '</div>' +
-          '<div class="ex">' + escapeHtml(d.example) + '</div>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-  }
-
-  $('items').addEventListener('click', function(e){
-    const btn = e.target.closest('[data-act]');
-    const row = e.target.closest('.item');
-    if (!row) return;
-    const id = Number(row.dataset.id);
-    if (btn){
-      e.stopPropagation();
-      if (btn.dataset.act === 'chk'){
-        if (learned.has(id)) { learned.delete(id); toast('✓ 표시를 지웠어요'); }
-        else { learned.add(id); toast('✓ 외웠어요에 담았어요'); }
-        btn.classList.toggle('on', learned.has(id));
-      } else {
-        if (confused.has(id)) { confused.delete(id); toast('★ 표시를 지웠어요'); }
-        else { confused.add(id); toast('★ 헷갈려요에 담았어요'); }
-        btn.classList.toggle('on', confused.has(id));
-      }
-      save();
-      if (listMode !== 'all') renderList();
-      return;
-    }
-    row.classList.toggle('open');
-  });
-
-  /* ---------- 초기화 ---------- */
-  $('btnReset').addEventListener('click', function(){
-    if (!window.confirm('외웠어요·헷갈려요 기록과 보던 위치를 모두 지울까요? 되돌릴 수 없어요.')) return;
-    learned.clear(); confused.clear(); save();
-    store.set(SESSION_KEY, null);
-    store.set(QUIZ_KEY, null);
-    quiz.qs = []; quiz.i = 0; quiz.correct = 0; quiz.wrong = [];
-    quiz.answered = false; quiz.chosen = null;
-    $('quizPlay').classList.add('hidden');
-    $('quizResult').classList.add('hidden');
-    $('quizStart').classList.remove('hidden');
-    cardFilter = '전체'; cf.value = '전체'; curId = null;
-    setHideHanja(false);
-    renderCard(); renderList();
-    saveSession();
-    toast('학습 기록을 초기화했어요');
-  });
-
-  /* ---------- 시작 ---------- */
-  setHideHanja(savedSession.hanja === true);
-  updateProgress();
-  restoreQuiz();
-  renderList();
-  const startView = ['card', 'quiz', 'list', 'info'].indexOf(savedSession.view) >= 0 ? savedSession.view : 'card';
-  go(startView, true);
-  saveSession();
-  window.addEventListener('pagehide', saveSession);
-  document.addEventListener('visibilitychange', function(){
-    if (document.visibilityState === 'hidden') saveSession();
-  });
+  paint('saja', 'saja', 100);
+  paint('math', 'math1', 65);
 })();
 </script>
 </body>

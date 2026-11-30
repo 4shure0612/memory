@@ -1,15 +1,15 @@
 {
-  "name": "사자성어 100 · 암기 카드",
-  "short_name": "사자성어100",
-  "description": "고등 국어·수능 빈출 사자성어 100개를 플래시카드와 퀴즈로 외우는 학습 앱",
+  "name": "공통수학1 공식 · 암기 카드",
+  "short_name": "공통수학1",
+  "description": "2022 개정 교육과정 공통수학1 필수 공식 65개를 플래시카드와 퀴즈로 외우는 학습 앱",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/memory/math1/",
+  "scope": "/memory/math1/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f5fa",
-  "theme_color": "#152340",
+  "background_color": "#f1f6f8",
+  "theme_color": "#0d1f38",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -40,7 +40,7 @@
     {
       "name": "퀴즈 풀기",
       "short_name": "퀴즈",
-      "url": "./?v=quiz"
+      "url": "/memory/math1/?v=quiz"
     }
   ]
 }
