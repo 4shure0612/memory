@@ -49,9 +49,8 @@
   .eq .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .18em; line-height:1.3; white-space:nowrap;}
   .eq .frac > .fn{display:block; padding:0 .3em .1em; border-bottom:1.3px solid currentColor; overflow-wrap:normal; word-break:keep-all;}
   .eq .frac > .fd{display:block; padding:.12em .3em 0; overflow-wrap:normal; word-break:keep-all;}
-  .eq .sqrt{display:inline-flex; align-items:flex-start; margin:0 .08em; position:relative; top:.06em; white-space:nowrap;}
-  .eq .sqsign{font-size:1.02em; line-height:1.15; transform:scaleY(1.18); transform-origin:bottom left;
-      display:inline-block; margin-right:-.04em;}
+  .eq .sqrt{display:inline-flex; align-items:stretch; margin:0 .1em 0 .04em; position:relative; top:.04em; white-space:nowrap;}
+  .eq .sqsign{display:block; width:10px; flex:0 0 10px; align-self:stretch; overflow:visible; margin-right:-.02em;}
   .eq .sqbody{border-top:1.3px solid currentColor; padding:.06em .18em 0 .16em; line-height:1.35; overflow-wrap:normal; word-break:keep-all;}
   .eq .sqidx{position:absolute; left:-.05em; top:-.62em; font-size:.56em; line-height:1;}
   .eq .ovl{border-top:1.3px solid currentColor; padding-top:.03em;}
@@ -438,6 +437,9 @@ const DATA = [{"id":1,"unit":"다항식","name":"지수법칙","formula":"a^m\\t
   function esc(s){
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
+  var SQSIGN = '<svg class="sqsign" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M0.9 14.4L3.5 18.8L9.3 1.5" fill="none" stroke="currentColor" stroke-width="1.35" ' +
+    'vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>';
   var MBL = '<span class="mbrk"><svg viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true">' +
     '<path d="M8.3 1.3C3.2 9 3.2 31 8.3 38.7" fill="none" stroke="currentColor" stroke-width="1.5" ' +
     'vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span>';
@@ -506,7 +508,7 @@ const DATA = [{"id":1,"unit":"다항식","name":"지수법칙","formula":"a^m\\t
           }
           var ra = arg();
           return '<span class="sqrt">' + (idx ? '<span class="sqidx">' + tex(idx) + '</span>' : '') +
-                 '<span class="sqsign">√</span><span class="sqbody">' + ra + '</span></span>';
+                 SQSIGN + '<span class="sqbody">' + ra + '</span></span>';
         }
         case 'mat': {
           var inner = rawGroup();
