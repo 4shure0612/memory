@@ -40,27 +40,27 @@
   .eq .mtx, .mtext{font-family:inherit; font-style:normal;}
   .eq .mrm{font-style:normal; font-family:var(--eq);}
   .eq .ts{display:inline-block; width:.34em;}
-  .eq .sp{font-size:.7em; vertical-align:.5em; margin-left:.03em; display:inline-block;}
+  .eq .sp{font-size:.72em; vertical-align:.52em; margin-left:.03em; display:inline-block;}
   .eq .sb{font-size:.7em; vertical-align:-.24em; margin-left:.03em; display:inline-block;}
   .eq .sp .sb{vertical-align:-.1em;}
   .eq .grp{display:inline;}
   .eq .pr{font-size:.7em; vertical-align:.5em;}
-  .eq .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .18em; line-height:1.3;}
-  .eq .frac > .fn{display:block; padding:0 .3em .1em; border-bottom:1.3px solid currentColor;}
-  .eq .frac > .fd{display:block; padding:.12em .3em 0;}
-  .eq .sqrt{display:inline-flex; align-items:flex-start; margin:0 .08em; position:relative; top:.06em;}
+  .eq .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .18em; line-height:1.3; white-space:nowrap;}
+  .eq .frac > .fn{display:block; padding:0 .3em .1em; border-bottom:1.3px solid currentColor; overflow-wrap:normal; word-break:keep-all;}
+  .eq .frac > .fd{display:block; padding:.12em .3em 0; overflow-wrap:normal; word-break:keep-all;}
+  .eq .sqrt{display:inline-flex; align-items:flex-start; margin:0 .08em; position:relative; top:.06em; white-space:nowrap;}
   .eq .sqsign{font-size:1.02em; line-height:1.15; transform:scaleY(1.18); transform-origin:bottom left;
       display:inline-block; margin-right:-.04em;}
-  .eq .sqbody{border-top:1.3px solid currentColor; padding:.06em .18em 0 .16em; line-height:1.35;}
+  .eq .sqbody{border-top:1.3px solid currentColor; padding:.06em .18em 0 .16em; line-height:1.35; overflow-wrap:normal; word-break:keep-all;}
   .eq .sqidx{position:absolute; left:-.05em; top:-.62em; font-size:.56em; line-height:1;}
   .eq .ovl{border-top:1.3px solid currentColor; padding-top:.03em;}
   .eq .abs::before, .eq .abs::after{content:"|"; padding:0 .06em;}
-  .eq .mat{display:inline-flex; align-items:center; vertical-align:middle; margin:0 .2em;}
+  .eq .mat{display:inline-flex; align-items:center; vertical-align:middle; margin:0 .2em; white-space:nowrap;}
   .eq .mbrk{display:block; align-self:stretch; width:8px; flex:0 0 8px;}
   .eq .mbrk svg{display:block; width:100%; height:100%; overflow:visible;}
   .eq .mgrid{display:inline-grid; gap:.2em 1em; padding:.24em .1em; align-items:center;}
   .eq .mcell{text-align:center; line-height:1.45;}
-  .eq.big{font-size:21px;}
+  .eq.big{font-size:clamp(16.5px,4.5vw,21px);}
 
   /* header */
   .top{position:sticky; top:0; z-index:20; background:linear-gradient(160deg,#0d1f38,#12506a); color:#fff;
@@ -97,7 +97,7 @@
   .catwrap{position:absolute; top:16px; left:0; right:0; display:flex; justify-content:center;}
   .chip{display:inline-block; font-size:11.5px; font-weight:700; color:#0e6b73; background:var(--teal-soft);
     padding:4px 10px; border-radius:99px; letter-spacing:.2px; white-space:nowrap;}
-  .fname{font-size:clamp(21px,5.6vw,27px); font-weight:800; color:var(--navy); line-height:1.45;
+  .fname{font-size:clamp(24px,7vw,32px); font-weight:800; color:var(--navy); line-height:1.45;
     word-break:keep-all; padding:0 4px; font-family:var(--eq);}
   .fname .eq{font-size:inherit; line-height:1.5;}
   .backname .eq{font-size:inherit; line-height:1.4;}
